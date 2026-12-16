@@ -1,7 +1,11 @@
 # i-m-alive
 I'm Alive
 
-> **WellMe** is an open-source, nature-based holistic wellness companion — free for anyone to use and to collaborate on. Code is released under the [MIT License](LICENSE); curated content draws on open-access sources credited in [ATTRIBUTIONS.md](ATTRIBUTIONS.md). It is a personal-wellbeing and open-collaboration tool, **not a medical device**. The working implementation lives in `src/` (see [DEVELOPMENT.md](DEVELOPMENT.md)).
+> **WellMe** is being replanned as the **Open Wellness & Nature Commons** — a free, collaborative platform for learning, practising and sharing healthier ways of living in harmony with ourselves, our communities and the natural world. It is general wellness education and self-tracking, **not a medical device**. Everything is local-first and open for anyone to use and contribute to.
+>
+> The working prototype lives in `src/` (see [DEVELOPMENT.md](DEVELOPMENT.md)). Project governance, licensing and policies live in [GOVERNANCE.md](GOVERNANCE.md), [CONTENT_POLICY.md](CONTENT_POLICY.md), [EDITORIAL_POLICY.md](EDITORIAL_POLICY.md), [PRIVACY.md](PRIVACY.md), [SECURITY.md](SECURITY.md), [DATA_SOURCES.md](DATA_SOURCES.md) and [ROADMAP.md](ROADMAP.md). Open-access content credits are in [ATTRIBUTIONS.md](ATTRIBUTIONS.md).
+>
+> **Licence note:** code currently ships under the [MIT License](LICENSE); the replanned blueprint proposes **AGPL-3.0-or-later** — see [GOVERNANCE.md](GOVERNANCE.md) (decision pending). The working name is provisional pending trademark checks.
 
 Absolutely. I want to turn this into something much bigger than a list of GitHub repositories.
 

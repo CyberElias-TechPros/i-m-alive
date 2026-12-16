@@ -1,11 +1,21 @@
 # WellMe — Development
 
-This is the **WellMe 1.0** implementation: a free, offline-capable, **nature-based
-holistic wellness** PWA, built per the strategy in `README.md`.
+This is the **WellMe** implementation: a free, offline-capable, **nature-based
+holistic wellness** PWA, and the working prototype for the replanned **Open Wellness
+& Nature Commons** described in `README.md`.
 
-WellMe is **open source** — code under the [MIT License](LICENSE), and its curated
-content is drawn from open-access sources credited in [ATTRIBUTIONS.md](ATTRIBUTIONS.md).
+WellMe is **open source** — code under the [MIT License](LICENSE) (AGPL-3.0 proposed,
+see [GOVERNANCE.md](GOVERNANCE.md)), with curated content drawn from open-access
+sources credited in [ATTRIBUTIONS.md](ATTRIBUTIONS.md) and [DATA_SOURCES.md](DATA_SOURCES.md).
 It is free for anyone to use and to collaborate on. See [CONTRIBUTING.md](CONTRIBUTING.md).
+
+### Project vision (replanned)
+A free, collaborative platform for learning, practising and sharing healthier ways of
+living in harmony with ourselves, our communities and the natural world — organised
+into ten interconnected domains (My Life, Food & Nutrition, Movement, Rest/Sleep,
+Mind & Emotional, Nature & Environment, Growing/Gardening, Health Education, Learn &
+Discover, and The Commons). Personal wellness works without an account; collaboration
+requires one; professional review requires elevated permissions.
 
 ## Stack
 
