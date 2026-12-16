@@ -1,5 +1,5 @@
 import { useLiveQuery } from 'dexie-react-hooks';
-import { useMemo } from 'react';
+import { useMemo, useState, useEffect } from 'react';
 import { db, type Habit } from './database';
 import { todayKey, lastNDays } from '../lib/date';
 import { FOODS, type FoodRecord } from '../lib/datasets/foods';
@@ -10,6 +10,12 @@ import {
   type SuggestionState,
 } from '../lib/rules';
 import { recommendContent, type Recommendations } from '../lib/recommend';
+import {
+  requestPermission,
+  sendNotification,
+  currentPermission,
+  notificationsSupported,
+} from '../lib/notify';
 
 // Thin reactive wrappers around Dexie. useLiveQuery returns `undefined` while
 // the DB is loading, so every hook defaults to `[]` for predictable rendering.
@@ -146,4 +152,72 @@ export function useSuggestions(): Suggestion[] {
 export function useRecommendations(): Recommendations {
   const state = useWellnessState();
   return useMemo(() => recommendContent(state), [state]);
+}
+
+/**
+ * Daily reminder setting, fully local. Persists the enabled flag and hour in
+ * IndexedDB and schedules a one-per-day "nature moment" notification while the
+ * app is open. No server, no tracking.
+ */
+export function useDailyReminder() {
+  const [enabled, setEnabled] = useState(false);
+  const [hour, setHour] = useState(9);
+  const [permission, setPermission] = useState<ReturnType<typeof currentPermission>>(
+    () => (notificationsSupported() ? currentPermission() : 'unsupported'),
+  );
+
+  useEffect(() => {
+    void (async () => {
+      const e = await db.settings.get('dailyReminder');
+      const h = await db.settings.get('reminderHour');
+      if (e) setEnabled(Boolean(e.value));
+      if (h && typeof h.value === 'number') setHour(h.value);
+    })();
+  }, []);
+
+  useEffect(() => {
+    if (!enabled) return;
+    let timer: ReturnType<typeof setTimeout> | undefined;
+    const schedule = () => {
+      const now = new Date();
+      const next = new Date();
+      next.setHours(hour, 0, 0, 0);
+      if (next <= now) next.setDate(next.getDate() + 1);
+      const ms = next.getTime() - now.getTime();
+      timer = setTimeout(() => {
+        void (async () => {
+          const today = todayKey();
+          const last = await db.settings.get('lastReminderDate');
+          if (last?.value !== today) {
+            sendNotification(
+              "I'm Alive — a small moment outdoors?",
+              'Five minutes outside can reset your whole day.',
+            );
+            await db.settings.put({ key: 'lastReminderDate', value: today });
+          }
+          schedule();
+        })();
+      }, ms);
+    };
+    schedule();
+    return () => {
+      if (timer) clearTimeout(timer);
+    };
+  }, [enabled, hour]);
+
+  const setReminder = async (on: boolean) => {
+    setEnabled(on);
+    await db.settings.put({ key: 'dailyReminder', value: on });
+    if (on && notificationsSupported()) {
+      const p = await requestPermission();
+      setPermission(p);
+    }
+  };
+
+  const setReminderHour = async (h: number) => {
+    setHour(h);
+    await db.settings.put({ key: 'reminderHour', value: h });
+  };
+
+  return { enabled, hour, permission, setReminder, setReminderHour };
 }

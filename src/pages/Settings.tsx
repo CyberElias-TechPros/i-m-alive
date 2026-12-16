@@ -12,17 +12,44 @@ import {
   DialogTitle,
   DialogContent,
   DialogActions,
+  Switch,
+  FormControlLabel,
+  FormControl,
+  Select,
+  MenuItem,
+  Chip,
 } from '@mui/material';
 import DownloadRoundedIcon from '@mui/icons-material/DownloadRounded';
 import UploadRoundedIcon from '@mui/icons-material/UploadRounded';
 import DeleteForeverRoundedIcon from '@mui/icons-material/DeleteForeverRounded';
+import NotificationsRoundedIcon from '@mui/icons-material/NotificationsRounded';
 import { PageHeader } from '../components/PageHeader';
 import { exportData, importData, clearAll, db, type WellMeDump } from '../db/database';
 import { toLibraryJSON, parseLibraryJSON } from '../lib/libraryio';
+import { useDailyReminder } from '../db/hooks';
+import type { NotificationPermissionState } from '../lib/notify';
 
 export default function Settings() {
   const [confirmClear, setConfirmClear] = useState(false);
   const [notice, setNotice] = useState<string | null>(null);
+  const { enabled, hour, permission, setReminder, setReminderHour } =
+    useDailyReminder();
+
+  const permLabel: Record<NotificationPermissionState, string> = {
+    unsupported: 'Not supported',
+    default: 'Not yet allowed',
+    granted: 'Allowed',
+    denied: 'Blocked',
+  };
+  const permColor: Record<
+    NotificationPermissionState,
+    'default' | 'success' | 'warning' | 'error'
+  > = {
+    unsupported: 'default',
+    default: 'warning',
+    granted: 'success',
+    denied: 'error',
+  };
 
   function download() {
     void (async () => {
@@ -185,6 +212,62 @@ export default function Settings() {
               />
             </Button>
           </Stack>
+        </CardContent>
+      </Card>
+
+      <Card sx={{ mb: 2 }}>
+        <CardContent>
+          <Stack direction="row" alignItems="center" spacing={1} sx={{ mb: 1 }}>
+            <NotificationsRoundedIcon color="primary" />
+            <Typography fontWeight={700}>Gentle reminders</Typography>
+          </Stack>
+          <Typography variant="body2" color="text.secondary" sx={{ mb: 1.5 }}>
+            A once-a-day, on-device nudge to step outside. No server, no tracking —
+            only sent while the app is open and only with your permission.
+          </Typography>
+          <Stack direction="row" alignItems="center" spacing={2} flexWrap="wrap" useFlexGap>
+            <FormControlLabel
+              control={
+                <Switch
+                  checked={enabled}
+                  onChange={(e) => setReminder(e.target.checked)}
+                />
+              }
+              label="Daily nature reminder"
+            />
+            <FormControl size="small">
+              <Select
+                value={hour}
+                onChange={(e) => setReminderHour(Number(e.target.value))}
+                disabled={!enabled}
+                aria-label="Reminder hour"
+              >
+                {Array.from({ length: 24 }, (_, h) => (
+                  <MenuItem key={h} value={h}>
+                    {String(h).padStart(2, '0')}:00
+                  </MenuItem>
+                ))}
+              </Select>
+            </FormControl>
+            <Chip
+              size="small"
+              label={permLabel[permission]}
+              color={permColor[permission]}
+              variant="outlined"
+            />
+          </Stack>
+          {enabled && permission === 'denied' && (
+            <Alert severity="info" sx={{ mt: 1.5 }}>
+              Notifications are blocked in your browser — your in-app nudges still
+              work.
+            </Alert>
+          )}
+          {permission === 'unsupported' && (
+            <Alert severity="info" sx={{ mt: 1.5 }}>
+              This device or browser doesn’t support notifications — in-app nudges
+              still work.
+            </Alert>
+          )}
         </CardContent>
       </Card>
 

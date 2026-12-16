@@ -40,6 +40,10 @@ work with no network connection:
 - **Exercise library** (`src/lib/datasets/exercises.ts`) — bodyweight, no-equipment
   movements described in original, plain-language summaries inspired by the **MoveKit**
   dataset (**CC BY 4.0**). Descriptions are summaries, not verbatim reproduction.
+- **Seasonal planting calendar** (`src/lib/datasets/planting.ts`) — a generalised,
+  tropical-oriented guide drawn from open-access agricultural extension and gardening
+  guidance (e.g. **FAO** and national agricultural extension services). Educational
+  only; planting windows vary by location and practice.
 
 Both are seeded into the local IndexedDB on first launch and are fully offline.
 
