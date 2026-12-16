@@ -1,0 +1,150 @@
+import { useState } from 'react';
+import { Outlet, useLocation, Link } from 'react-router-dom';
+import { motion } from 'framer-motion';
+import {
+  AppBar,
+  Box,
+  Toolbar,
+  Typography,
+  IconButton,
+  Drawer,
+  List,
+  ListItemButton,
+  ListItemIcon,
+  ListItemText,
+  Divider,
+  useScrollTrigger,
+  Slide,
+  Chip,
+} from '@mui/material';
+import MenuRoundedIcon from '@mui/icons-material/MenuRounded';
+import SpaRoundedIcon from '@mui/icons-material/SpaRounded';
+import { NAV } from '../navigation';
+import { BottomNav } from './BottomNav';
+import { useHabitLogs, useHabits } from '../db/hooks';
+import { currentStreak, habitDoneDates } from '../lib/stats';
+import { lastNDays } from '../lib/date';
+
+function HideOnScroll({ children }: { children: React.ReactElement }) {
+  const trigger = useScrollTrigger();
+  return (
+    <Slide appear={false} direction="down" in={!trigger}>
+      {children}
+    </Slide>
+  );
+}
+
+export function AppLayout() {
+  const [drawerOpen, setDrawerOpen] = useState(false);
+  const location = useLocation();
+  const habits = useHabits();
+  const logs = useHabitLogs();
+  const days = lastNDays(7);
+
+  const overallStreak = habits.reduce((best, h) => {
+    const s = currentStreak(habitDoneDates(logs, h.id!));
+    return Math.max(best, s);
+  }, 0);
+
+  const active = NAV.find((n) =>
+    n.path === '/' ? location.pathname === '/' : location.pathname.startsWith(n.path),
+  );
+
+  return (
+    <Box sx={{ minHeight: '100dvh', pb: 9 }}>
+      <HideOnScroll>
+        <AppBar position="sticky" color="primary" elevation={0}>
+          <Toolbar>
+            <IconButton
+              edge="start"
+              color="inherit"
+              aria-label="Open menu"
+              onClick={() => setDrawerOpen(true)}
+            >
+              <MenuRoundedIcon />
+            </IconButton>
+            <SpaRoundedIcon sx={{ mr: 1 }} />
+            <Typography variant="h6" sx={{ flexGrow: 1, fontWeight: 700 }}>
+              WellMe
+            </Typography>
+            {overallStreak > 0 && (
+              <Chip
+                size="small"
+                icon={<SpaRoundedIcon />}
+                label={`${overallStreak}d streak`}
+                sx={{
+                  bgcolor: 'rgba(255,255,255,0.18)',
+                  color: '#fff',
+                  fontWeight: 700,
+                }}
+              />
+            )}
+          </Toolbar>
+        </AppBar>
+      </HideOnScroll>
+
+      <Box
+        component="main"
+        sx={{ px: { xs: 2, sm: 3 }, py: 2, maxWidth: 720, mx: 'auto' }}
+      >
+        <Typography variant="overline" color="text.secondary">
+          {active?.description ?? ''}
+        </Typography>
+        <motion.div
+          key={location.pathname}
+          initial={{ opacity: 0, y: 8 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.22, ease: 'easeOut' }}
+        >
+          <Outlet />
+        </motion.div>
+      </Box>
+
+      <BottomNav />
+
+      <Drawer
+        anchor="left"
+        open={drawerOpen}
+        onClose={() => setDrawerOpen(false)}
+      >
+        <Box sx={{ width: 280 }} role="presentation">
+          <Toolbar>
+            <SpaRoundedIcon color="primary" sx={{ mr: 1 }} />
+            <Typography variant="h6" color="primary">
+              WellMe
+            </Typography>
+          </Toolbar>
+          <Divider />
+          <List>
+            {NAV.map((item) => {
+              const selected =
+                item.path === '/'
+                  ? location.pathname === '/'
+                  : location.pathname.startsWith(item.path);
+              return (
+                <ListItemButton
+                  key={item.path}
+                  selected={selected}
+                  component={Link}
+                  to={item.path}
+                  onClick={() => setDrawerOpen(false)}
+                >
+                  <ListItemIcon sx={{ color: selected ? 'primary.main' : 'inherit' }}>
+                    {item.icon}
+                  </ListItemIcon>
+                  <ListItemText primary={item.label} secondary={item.description} />
+                </ListItemButton>
+              );
+            })}
+          </List>
+          <Divider />
+          <Box sx={{ p: 2 }}>
+            <Typography variant="caption" color="text.secondary">
+              Local-first · offline-capable · your data stays on this device.
+            </Typography>
+          </Box>
+        </Box>
+      </Drawer>
+    </Box>
+  );
+}
