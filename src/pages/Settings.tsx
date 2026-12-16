@@ -17,7 +17,8 @@ import DownloadRoundedIcon from '@mui/icons-material/DownloadRounded';
 import UploadRoundedIcon from '@mui/icons-material/UploadRounded';
 import DeleteForeverRoundedIcon from '@mui/icons-material/DeleteForeverRounded';
 import { PageHeader } from '../components/PageHeader';
-import { exportData, importData, clearAll, type WellMeDump } from '../db/database';
+import { exportData, importData, clearAll, db, type WellMeDump } from '../db/database';
+import { toLibraryJSON, parseLibraryJSON } from '../lib/libraryio';
 
 export default function Settings() {
   const [confirmClear, setConfirmClear] = useState(false);
@@ -44,11 +45,54 @@ export default function Settings() {
       try {
         const text = await file.text();
         const dump = JSON.parse(text) as WellMeDump;
-        if (dump.version !== 1) throw new Error('Unsupported backup version');
+        if (typeof dump.version !== 'number' || dump.version < 1) {
+          throw new Error('Unsupported backup version');
+        }
         await importData(dump);
         setNotice('Backup restored successfully.');
       } catch {
         setNotice('Could not import that file — it may not be a WellMe backup.');
+      }
+    })();
+  }
+
+  function exportLibrary() {
+    void (async () => {
+      const [foods, exercises] = await Promise.all([
+        db.foods.toArray(),
+        db.exercises.toArray(),
+      ]);
+      const blob = new Blob([toLibraryJSON(foods, exercises)], {
+        type: 'application/json',
+      });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `im-alive-library-${new Date().toISOString().slice(0, 10)}.json`;
+      a.click();
+      URL.revokeObjectURL(url);
+      setNotice('Offline library exported as JSON.');
+    })();
+  }
+
+  function importLibrary(file: File) {
+    void (async () => {
+      try {
+        const text = await file.text();
+        const bundle = parseLibraryJSON(text);
+        await db.transaction('rw', [db.foods, db.exercises], async () => {
+          await db.foods.clear();
+          await db.exercises.clear();
+          await db.foods.bulkPut(bundle.foods);
+          await db.exercises.bulkPut(bundle.exercises);
+        });
+        setNotice(
+          `Library updated with ${bundle.foods.length} foods and ${bundle.exercises.length} exercises.`,
+        );
+      } catch {
+        setNotice(
+          'Could not import that file — it may not be an I’m Alive library export.',
+        );
       }
     })();
   }
@@ -96,6 +140,46 @@ export default function Settings() {
                 onChange={(e) => {
                   const f = e.target.files?.[0];
                   if (f) importFromFile(f);
+                  e.target.value = '';
+                }}
+              />
+            </Button>
+          </Stack>
+        </CardContent>
+      </Card>
+
+      <Card sx={{ mb: 2 }}>
+        <CardContent>
+          <Typography fontWeight={700} gutterBottom>
+            Offline library
+          </Typography>
+          <Typography variant="body2" color="text.secondary" sx={{ mb: 2 }}>
+            The food and exercise reference ships inside the app (USDA FoodData
+            Central, CC0 · MoveKit, CC BY 4.0). Export it to edit or to add the full
+            datasets, then import it back. Replacing the library affects only the
+            reference data, not your personal logs.
+          </Typography>
+          <Stack direction="row" spacing={1} flexWrap="wrap" useFlexGap>
+            <Button
+              startIcon={<DownloadRoundedIcon />}
+              variant="contained"
+              onClick={exportLibrary}
+            >
+              Export library
+            </Button>
+            <Button
+              startIcon={<UploadRoundedIcon />}
+              variant="outlined"
+              component="label"
+            >
+              Import library
+              <input
+                type="file"
+                accept="application/json"
+                hidden
+                onChange={(e) => {
+                  const f = e.target.files?.[0];
+                  if (f) importLibrary(f);
                   e.target.value = '';
                 }}
               />

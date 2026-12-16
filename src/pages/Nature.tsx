@@ -1,6 +1,17 @@
-import { Box, Card, CardContent, Typography, Stack, Button, Chip } from '@mui/material';
+import { useState } from 'react';
+import {
+  Box,
+  Card,
+  CardContent,
+  Typography,
+  Stack,
+  Button,
+  Chip,
+  Alert,
+} from '@mui/material';
 import CheckCircleRoundedIcon from '@mui/icons-material/CheckCircleRounded';
 import ForestRoundedIcon from '@mui/icons-material/ForestRounded';
+import BoltRoundedIcon from '@mui/icons-material/BoltRounded';
 import { PageHeader } from '../components/PageHeader';
 import { useNatureLogs } from '../db/hooks';
 import { db } from '../db/database';
@@ -9,6 +20,7 @@ import { NATURE_ACTIVITIES } from '../lib/content';
 
 export default function Nature() {
   const logs = useNatureLogs();
+  const [quickDone, setQuickDone] = useState(false);
   const doneToday = new Set(
     logs.filter((l) => l.date === todayKey()).map((l) => l.activityId),
   );
@@ -26,6 +38,16 @@ export default function Nature() {
     }
   }
 
+  // One-tap log that closes the loop from a "nature moment" nudge.
+  async function quickLog() {
+    await db.natureLogs.add({
+      activityId: 'nat-outside',
+      date: todayKey(),
+      ts: Date.now(),
+    });
+    setQuickDone(true);
+  }
+
   return (
     <Box>
       <PageHeader
@@ -40,6 +62,28 @@ export default function Nature() {
           />
         }
       />
+
+      <Card sx={{ mb: 2, borderColor: 'success.main' }} variant="outlined">
+        <CardContent>
+          <Stack direction="row" alignItems="center" spacing={1.5}>
+            <BoltRoundedIcon color="success" />
+            <Box sx={{ flexGrow: 1 }}>
+              <Typography fontWeight={700}>Quick log</Typography>
+              <Typography variant="body2" color="text.secondary">
+                Stepped outside, even for a moment? One tap closes the loop.
+              </Typography>
+            </Box>
+            <Button variant="contained" color="success" onClick={quickLog}>
+              I stepped outside
+            </Button>
+          </Stack>
+          {quickDone && (
+            <Alert severity="success" sx={{ mt: 1.5 }} onClose={() => setQuickDone(false)}>
+              Logged — lovely. Your gentle nudges will notice.
+            </Alert>
+          )}
+        </CardContent>
+      </Card>
 
       <Stack spacing={1.5}>
         {NATURE_ACTIVITIES.map((a) => {

@@ -27,6 +27,7 @@ import { PageHeader } from '../components/PageHeader';
 import { StatCard } from '../components/StatCard';
 import { MoodPicker } from '../components/MoodPicker';
 import { SuggestionsCard } from '../components/SuggestionsCard';
+import { RecommendationsCard } from '../components/RecommendationsCard';
 import {
   useTodaysMood,
   useHabits,
@@ -35,6 +36,7 @@ import {
   useJournals,
   useNatureLogs,
   useSuggestions,
+  useRecommendations,
 } from '../db/hooks';
 import { db } from '../db/database';
 import { todayKey, greeting, prettyDate } from '../lib/date';
@@ -62,6 +64,7 @@ export default function Dashboard() {
   const journals = useJournals();
   const nature = useNatureLogs();
   const suggestions = useSuggestions();
+  const recs = useRecommendations();
 
   const [score, setScore] = useState<number | null>(null);
   const [saving, setSaving] = useState(false);
@@ -129,6 +132,8 @@ export default function Dashboard() {
       </Card>
 
       <SuggestionsCard suggestions={suggestions} />
+
+      <RecommendationsCard recs={recs} />
 
       <Card sx={{ mb: 2, borderColor: 'success.main' }} variant="outlined">
         <CardContent>
