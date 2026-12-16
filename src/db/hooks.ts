@@ -1,6 +1,10 @@
 import { useLiveQuery } from 'dexie-react-hooks';
+import { useMemo } from 'react';
 import { db, type Habit } from './database';
-import { todayKey } from '../lib/date';
+import { todayKey, lastNDays } from '../lib/date';
+import { FOODS, type FoodRecord } from '../lib/datasets/foods';
+import { EXERCISES, type ExerciseRecord } from '../lib/datasets/exercises';
+import { evaluateSuggestions, type Suggestion } from '../lib/rules';
 
 // Thin reactive wrappers around Dexie. useLiveQuery returns `undefined` while
 // the DB is loading, so every hook defaults to `[]` for predictable rendering.
@@ -80,4 +84,48 @@ export function useActivities() {
 
 export function useNatureLogs() {
   return useLiveQuery(() => db.natureLogs.toArray(), [], []) ?? [];
+}
+
+export function useFoods(): FoodRecord[] {
+  const dbFoods =
+    useLiveQuery(() => db.foods.orderBy('category').toArray(), [], []) ?? [];
+  return dbFoods.length > 0 ? dbFoods : FOODS;
+}
+
+export function useExercises(): ExerciseRecord[] {
+  const dbExercises =
+    useLiveQuery(() => db.exercises.orderBy('category').toArray(), [], []) ?? [];
+  return dbExercises.length > 0 ? dbExercises : EXERCISES;
+}
+
+/**
+ * The gentle-nudge rules engine, wired to live local data. Returns the top
+ * suggestions for the current day. Pure evaluation lives in lib/rules.ts.
+ */
+export function useSuggestions(): Suggestion[] {
+  const moods = useTodaysMood();
+  const nature = useNatureLogs();
+  const activities = useActivities();
+  const water = useWaterLogs();
+  const journals = useJournals();
+  const sleep = useSleepLogs();
+  const today = todayKey();
+  const last2 = lastNDays(2);
+  const last3 = lastNDays(3);
+
+  return useMemo(
+    () =>
+      evaluateSuggestions({
+        hasMoodToday: !!moods,
+        todaysMoodScore: moods?.score,
+        natureCountLast2Days: nature.filter((n) => last2.includes(n.date)).length,
+        activityCountToday: activities.filter((a) => a.date === today).length,
+        waterMlToday: water.reduce((a, w) => a + w.amountMl, 0),
+        journalCountLast3Days: journals.filter((j) => last3.includes(j.date))
+          .length,
+        lastSleepQuality: sleep[0]?.quality,
+        hour: new Date().getHours(),
+      }),
+    [moods, nature, activities, water, journals, sleep],
+  );
 }

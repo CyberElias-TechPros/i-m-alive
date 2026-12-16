@@ -1,7 +1,9 @@
 import Dexie, { type Table } from 'dexie';
+import { FOODS, type FoodRecord } from '../lib/datasets/foods';
+import { EXERCISES, type ExerciseRecord } from '../lib/datasets/exercises';
 
 // ---------------------------------------------------------------------------
-// WellMe local-first data layer.
+// I'm Alive local-first data layer.
 // Everything lives in the browser via IndexedDB (Dexie). There is no server,
 // no account and no mandatory network call. Data export/import is handled in
 // Settings so users keep full ownership of their information.
@@ -90,7 +92,7 @@ export interface Setting {
 }
 
 export interface WellMeDump {
-  version: 1;
+  version: number;
   exportedAt: string;
   moods: MoodRecord[];
   habits: Habit[];
@@ -101,6 +103,8 @@ export interface WellMeDump {
   sleepLogs: SleepLog[];
   activities: ActivityLog[];
   natureLogs: NatureLog[];
+  foods: FoodRecord[];
+  exercises: ExerciseRecord[];
   settings: Setting[];
 }
 
@@ -114,6 +118,8 @@ export class WellMeDB extends Dexie {
   sleepLogs!: Table<SleepLog, number>;
   activities!: Table<ActivityLog, number>;
   natureLogs!: Table<NatureLog, number>;
+  foods!: Table<FoodRecord, string>;
+  exercises!: Table<ExerciseRecord, string>;
   settings!: Table<Setting, string>;
 
   constructor() {
@@ -130,27 +136,61 @@ export class WellMeDB extends Dexie {
       natureLogs: '++id, activityId, date',
       settings: 'key',
     });
+    this.version(2).stores({
+      foods: 'id, category',
+      exercises: 'id, category, difficulty',
+    });
   }
 }
 
 export const db = new WellMeDB();
 
+/**
+ * Populate the offline food & exercise library from the bundled open datasets.
+ * Idempotent: only seeds a table when it is empty, so user data is never
+ * overwritten and re-runs are safe. Designed to be called once on app start.
+ */
+export async function seedLibraryIfEmpty(): Promise<void> {
+  const [foodCount, exerciseCount] = await Promise.all([
+    db.foods.count(),
+    db.exercises.count(),
+  ]);
+  await Promise.all([
+    foodCount === 0 ? db.foods.bulkPut(FOODS) : Promise.resolve(),
+    exerciseCount === 0 ? db.exercises.bulkPut(EXERCISES) : Promise.resolve(),
+  ]);
+}
+
 export async function exportData(): Promise<WellMeDump> {
-  const [moods, habits, habitLogs, journals, waterLogs, meals, sleepLogs, activities, natureLogs, settings] =
-    await Promise.all([
-      db.moods.toArray(),
-      db.habits.toArray(),
-      db.habitLogs.toArray(),
-      db.journals.toArray(),
-      db.waterLogs.toArray(),
-      db.meals.toArray(),
-      db.sleepLogs.toArray(),
-      db.activities.toArray(),
-      db.natureLogs.toArray(),
-      db.settings.toArray(),
-    ]);
+  const [
+    moods,
+    habits,
+    habitLogs,
+    journals,
+    waterLogs,
+    meals,
+    sleepLogs,
+    activities,
+    natureLogs,
+    foods,
+    exercises,
+    settings,
+  ] = await Promise.all([
+    db.moods.toArray(),
+    db.habits.toArray(),
+    db.habitLogs.toArray(),
+    db.journals.toArray(),
+    db.waterLogs.toArray(),
+    db.meals.toArray(),
+    db.sleepLogs.toArray(),
+    db.activities.toArray(),
+    db.natureLogs.toArray(),
+    db.foods.toArray(),
+    db.exercises.toArray(),
+    db.settings.toArray(),
+  ]);
   return {
-    version: 1,
+    version: 2,
     exportedAt: new Date().toISOString(),
     moods,
     habits,
@@ -161,6 +201,8 @@ export async function exportData(): Promise<WellMeDump> {
     sleepLogs,
     activities,
     natureLogs,
+    foods,
+    exercises,
     settings,
   };
 }
@@ -178,6 +220,8 @@ export async function importData(dump: WellMeDump): Promise<void> {
       db.sleepLogs,
       db.activities,
       db.natureLogs,
+      db.foods,
+      db.exercises,
       db.settings,
     ],
     async () => {
@@ -191,6 +235,8 @@ export async function importData(dump: WellMeDump): Promise<void> {
         db.sleepLogs.clear(),
         db.activities.clear(),
         db.natureLogs.clear(),
+        db.foods.clear(),
+        db.exercises.clear(),
         db.settings.clear(),
       ]);
       await db.moods.bulkPut(dump.moods ?? []);
@@ -202,6 +248,8 @@ export async function importData(dump: WellMeDump): Promise<void> {
       await db.sleepLogs.bulkPut(dump.sleepLogs ?? []);
       await db.activities.bulkPut(dump.activities ?? []);
       await db.natureLogs.bulkPut(dump.natureLogs ?? []);
+      await db.foods.bulkPut(dump.foods ?? []);
+      await db.exercises.bulkPut(dump.exercises ?? []);
       await db.settings.bulkPut(dump.settings ?? []);
     },
   );
@@ -220,6 +268,8 @@ export async function clearAll(): Promise<void> {
       db.sleepLogs,
       db.activities,
       db.natureLogs,
+      db.foods,
+      db.exercises,
       db.settings,
     ],
     async () => {
@@ -233,6 +283,8 @@ export async function clearAll(): Promise<void> {
         db.sleepLogs.clear(),
         db.activities.clear(),
         db.natureLogs.clear(),
+        db.foods.clear(),
+        db.exercises.clear(),
         db.settings.clear(),
       ]);
     },

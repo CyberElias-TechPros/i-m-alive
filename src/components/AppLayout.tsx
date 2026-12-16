@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import { Outlet, useLocation, Link } from 'react-router-dom';
 import { motion } from 'framer-motion';
 import {
@@ -24,6 +24,7 @@ import { BottomNav } from './BottomNav';
 import { useHabitLogs, useHabits } from '../db/hooks';
 import { currentStreak, habitDoneDates } from '../lib/stats';
 import { lastNDays } from '../lib/date';
+import { seedLibraryIfEmpty } from '../db/database';
 
 function HideOnScroll({ children }: { children: React.ReactElement }) {
   const trigger = useScrollTrigger();
@@ -40,6 +41,13 @@ export function AppLayout() {
   const habits = useHabits();
   const logs = useHabitLogs();
   const days = lastNDays(7);
+
+  // One-time, idempotent seeding of the offline food & exercise library.
+  useEffect(() => {
+    void seedLibraryIfEmpty().catch(() => {
+      /* offline library is optional; ignore seeding errors */
+    });
+  }, []);
 
   const overallStreak = habits.reduce((best, h) => {
     const s = currentStreak(habitDoneDates(logs, h.id!));

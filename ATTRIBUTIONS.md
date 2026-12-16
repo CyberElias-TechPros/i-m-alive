@@ -1,7 +1,7 @@
 # Attributions & open-content credits
 
-WellMe is a **nature-based holistic wellness companion**. Its code is released under
-the [MIT License](LICENSE). The *knowledge* surfaced in the app is original,
+I'm Alive is an **open wellness & nature commons**. Its code is released under the
+[GNU AGPL-3.0-or-later](LICENSE). The *knowledge* surfaced in the app is original,
 plain-language summarisation and linking — **not reproduction** — of publicly
 available, open-access material. We credit those sources here and encourage you to
 read the originals.
@@ -25,6 +25,23 @@ read the originals.
 | **HL7** | Healthcare interoperability standards | HL7 licence |
 | **University of Derby — Nature Connectedness** | Research on nature contact & wellbeing | Open-access research |
 | **The Lancet / Planetary Health** | Nature, environment & human health evidence | Open-access articles (CC) |
+| **U.S. Department of Agriculture — FoodData Central (USDA FDC)** | Curated offline food reference (per-100g nutrition) | CC0 (public domain) |
+| **MoveKit (github.com/mshrisr/MoveKit)** | Inspiration for the offline bodyweight exercise library | CC BY 4.0 |
+
+## Bundled offline datasets
+
+Two reference datasets ship **inside the app** so the food and exercise libraries
+work with no network connection:
+
+- **Food reference** (`src/lib/datasets/foods.ts`) — approximate per-100g nutrition
+  values modelled on the *structure* of USDA FoodData Central, which is released
+  under **CC0**. This is a small, curated sample, not the full USDA database; values
+  are reference figures, not a substitute for the complete dataset.
+- **Exercise library** (`src/lib/datasets/exercises.ts`) — bodyweight, no-equipment
+  movements described in original, plain-language summaries inspired by the **MoveKit**
+  dataset (**CC BY 4.0**). Descriptions are summaries, not verbatim reproduction.
+
+Both are seeded into the local IndexedDB on first launch and are fully offline.
 
 ## Content principles
 

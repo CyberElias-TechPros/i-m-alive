@@ -17,7 +17,7 @@ import WaterDropRoundedIcon from '@mui/icons-material/WaterDropRounded';
 import DeleteOutlineRoundedIcon from '@mui/icons-material/DeleteOutlineRounded';
 import RestaurantRoundedIcon from '@mui/icons-material/RestaurantRounded';
 import { PageHeader } from '../components/PageHeader';
-import { useWaterLogs, useMeals } from '../db/hooks';
+import { useWaterLogs, useMeals, useFoods } from '../db/hooks';
 import { db } from '../db/database';
 import { todayKey, prettyDate } from '../lib/date';
 import type { MealType } from '../db/database';
@@ -29,7 +29,9 @@ const MEALS: MealType[] = ['breakfast', 'lunch', 'dinner', 'snack'];
 export default function Nutrition() {
   const water = useWaterLogs();
   const meals = useMeals();
+  const foods = useFoods();
   const today = todayKey();
+  const [foodQuery, setFoodQuery] = useState('');
 
   const [meal, setMeal] = useState<MealType>('breakfast');
   const [desc, setDesc] = useState('');
@@ -140,6 +142,59 @@ export default function Nutrition() {
           )}
           <Typography variant="caption" color="text.secondary" sx={{ display: 'block', mt: 2 }}>
             Educational content only — not personalised dietary advice. {prettyDate(today)}.
+          </Typography>
+        </CardContent>
+      </Card>
+
+      <Card sx={{ mt: 2 }}>
+        <CardContent>
+          <Stack direction="row" alignItems="center" spacing={1} sx={{ mb: 1 }}>
+            <RestaurantRoundedIcon color="secondary" />
+            <Typography fontWeight={700}>Offline food reference</Typography>
+          </Stack>
+          <Typography variant="body2" color="text.secondary" sx={{ mb: 1.5 }}>
+            Per 100 g, approximate reference values from the USDA FoodData Central
+            public dataset (CC0). A small curated sample bundled into the app — no
+            network needed.
+          </Typography>
+          <TextField
+            fullWidth
+            size="small"
+            placeholder="Search foods (e.g. yam, egg, mango)…"
+            value={foodQuery}
+            onChange={(e) => setFoodQuery(e.target.value)}
+            sx={{ mb: 1.5 }}
+          />
+          <Box sx={{ maxHeight: 320, overflowY: 'auto' }}>
+            <Stack spacing={1}>
+              {foods
+                .filter((f) =>
+                  f.name.toLowerCase().includes(foodQuery.trim().toLowerCase()),
+                )
+                .map((f) => (
+                  <Box
+                    key={f.id}
+                    sx={{ p: 1.25, borderRadius: 2, bgcolor: 'action.hover' }}
+                  >
+                    <Stack direction="row" alignItems="center" spacing={1}>
+                      <Chip size="small" label={f.category} variant="outlined" />
+                      <Typography fontWeight={600}>{f.name}</Typography>
+                      <Box sx={{ flexGrow: 1 }} />
+                      <Typography variant="caption" color="text.secondary">
+                        {f.portion}
+                      </Typography>
+                    </Stack>
+                    <Typography variant="body2" color="text.secondary">
+                      {f.energyKcal} kcal · {f.proteinG}g protein · {f.fatG}g fat ·{' '}
+                      {f.carbG}g carbs · {f.fiberG}g fibre
+                    </Typography>
+                  </Box>
+                ))}
+            </Stack>
+          </Box>
+          <Typography variant="caption" color="text.secondary" sx={{ display: 'block', mt: 1 }}>
+            Source: USDA FoodData Central (CC0). Values are approximate reference
+            figures, not a substitute for the full database.
           </Typography>
         </CardContent>
       </Card>

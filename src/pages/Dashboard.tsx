@@ -26,6 +26,7 @@ import MenuBookRoundedIcon from '@mui/icons-material/MenuBookRounded';
 import { PageHeader } from '../components/PageHeader';
 import { StatCard } from '../components/StatCard';
 import { MoodPicker } from '../components/MoodPicker';
+import { SuggestionsCard } from '../components/SuggestionsCard';
 import {
   useTodaysMood,
   useHabits,
@@ -33,6 +34,7 @@ import {
   useWaterLogs,
   useJournals,
   useNatureLogs,
+  useSuggestions,
 } from '../db/hooks';
 import { db } from '../db/database';
 import { todayKey, greeting, prettyDate } from '../lib/date';
@@ -59,6 +61,7 @@ export default function Dashboard() {
   const water = useWaterLogs();
   const journals = useJournals();
   const nature = useNatureLogs();
+  const suggestions = useSuggestions();
 
   const [score, setScore] = useState<number | null>(null);
   const [saving, setSaving] = useState(false);
@@ -124,6 +127,8 @@ export default function Dashboard() {
           )}
         </CardContent>
       </Card>
+
+      <SuggestionsCard suggestions={suggestions} />
 
       <Card sx={{ mb: 2, borderColor: 'success.main' }} variant="outlined">
         <CardContent>

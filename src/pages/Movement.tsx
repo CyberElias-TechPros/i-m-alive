@@ -13,13 +13,18 @@ import {
   DialogTitle,
   DialogContent,
   DialogActions,
+  Accordion,
+  AccordionSummary,
+  AccordionDetails,
 } from '@mui/material';
 import AddRoundedIcon from '@mui/icons-material/AddRounded';
 import DeleteOutlineRoundedIcon from '@mui/icons-material/DeleteOutlineRounded';
 import DirectionsRunRoundedIcon from '@mui/icons-material/DirectionsRunRounded';
+import ExpandMoreRoundedIcon from '@mui/icons-material/ExpandMoreRounded';
+import FitnessCenterRoundedIcon from '@mui/icons-material/FitnessCenterRounded';
 import { PageHeader } from '../components/PageHeader';
 import { EmptyState } from '../components/EmptyState';
-import { useActivities } from '../db/hooks';
+import { useActivities, useExercises } from '../db/hooks';
 import { db } from '../db/database';
 import { todayKey, prettyDate } from '../lib/date';
 
@@ -27,6 +32,7 @@ const SUGGESTED = ['Walk', 'Yoga', 'Cycle', 'Stretch', 'Swim', 'Dance'];
 
 export default function Movement() {
   const activities = useActivities();
+  const exercises = useExercises();
   const [open, setOpen] = useState(false);
   const [type, setType] = useState('Walk');
   const [duration, setDuration] = useState(20);
@@ -145,6 +151,50 @@ export default function Movement() {
           <Button variant="contained" onClick={save}>Save</Button>
         </DialogActions>
       </Dialog>
+
+      <Card sx={{ mt: 2 }}>
+        <CardContent>
+          <Stack direction="row" alignItems="center" spacing={1} sx={{ mb: 1 }}>
+            <FitnessCenterRoundedIcon color="primary" />
+            <Typography fontWeight={700}>Offline exercise library</Typography>
+          </Stack>
+          <Typography variant="body2" color="text.secondary" sx={{ mb: 1 }}>
+            Bodyweight, no-equipment movements — gentle place to start. Inspired by the
+            MoveKit dataset (CC BY 4.0). Stop if anything hurts; this is general
+            education, not a prescription.
+          </Typography>
+          <Stack spacing={1}>
+            {exercises.map((ex) => (
+              <Accordion key={ex.id} disableGutters elevation={0} sx={{ bgcolor: 'action.hover', '&:before': { display: 'none' } }}>
+                <AccordionSummary expandIcon={<ExpandMoreRoundedIcon />}>
+                  <Stack direction="row" alignItems="center" spacing={1} sx={{ flexWrap: 'wrap' }}>
+                    <Typography fontWeight={600}>{ex.name}</Typography>
+                    <Chip size="small" label={ex.category} variant="outlined" />
+                    <Chip size="small" label={ex.difficulty} variant="outlined" />
+                    <Chip size="small" label={`${ex.durationMin} min`} variant="outlined" />
+                  </Stack>
+                </AccordionSummary>
+                <AccordionDetails>
+                  <Stack spacing={0.5} sx={{ mb: 1 }}>
+                    {ex.instructions.map((step, i) => (
+                      <Typography key={i} variant="body2" color="text.secondary">
+                        {i + 1}. {step}
+                      </Typography>
+                    ))}
+                  </Stack>
+                  <Typography variant="caption" color="text.secondary">
+                    Works: {ex.muscleGroups.join(', ')}
+                  </Typography>
+                </AccordionDetails>
+              </Accordion>
+            ))}
+          </Stack>
+          <Typography variant="caption" color="text.secondary" sx={{ display: 'block', mt: 1 }}>
+            Inspired by MoveKit (CC BY 4.0). Bundled offline; descriptions are original
+            summaries.
+          </Typography>
+        </CardContent>
+      </Card>
     </Box>
   );
 }
