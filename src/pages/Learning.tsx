@@ -8,7 +8,7 @@ import { LEARNING_ITEMS, PRINCIPLES } from '../lib/content';
 export default function Learning() {
   return (
     <Box>
-      <PageHeader title="Learn" subtitle="Open-access wellness, the nature-based way" />
+      <PageHeader title="Learn & Discover" subtitle="Open-access wellness, the nature-based way" />
 
       <Typography variant="subtitle1" fontWeight={700} sx={{ mb: 1 }}>
         Nature-based principles

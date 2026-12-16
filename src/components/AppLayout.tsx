@@ -65,7 +65,7 @@ export function AppLayout() {
             </IconButton>
             <SpaRoundedIcon sx={{ mr: 1 }} />
             <Typography variant="h6" sx={{ flexGrow: 1, fontWeight: 700 }}>
-              WellMe
+              I'm Alive
             </Typography>
             {overallStreak > 0 && (
               <Chip
@@ -111,7 +111,7 @@ export function AppLayout() {
           <Toolbar>
             <SpaRoundedIcon color="primary" sx={{ mr: 1 }} />
             <Typography variant="h6" color="primary">
-              WellMe
+              I'm Alive
             </Typography>
           </Toolbar>
           <Divider />

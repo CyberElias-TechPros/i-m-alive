@@ -4,10 +4,11 @@ This is the **WellMe** implementation: a free, offline-capable, **nature-based
 holistic wellness** PWA, and the working prototype for the replanned **Open Wellness
 & Nature Commons** described in `README.md`.
 
-WellMe is **open source** — code under the [MIT License](LICENSE) (AGPL-3.0 proposed,
-see [GOVERNANCE.md](GOVERNANCE.md)), with curated content drawn from open-access
-sources credited in [ATTRIBUTIONS.md](ATTRIBUTIONS.md) and [DATA_SOURCES.md](DATA_SOURCES.md).
-It is free for anyone to use and to collaborate on. See [CONTRIBUTING.md](CONTRIBUTING.md).
+WellMe / **I'm Alive** is **open source** — code under the
+[GNU AGPL-3.0-or-later](LICENSE) (see [GOVERNANCE.md](GOVERNANCE.md)), with curated
+content drawn from open-access sources credited in [ATTRIBUTIONS.md](ATTRIBUTIONS.md)
+and [DATA_SOURCES.md](DATA_SOURCES.md). It is free for anyone to use and to
+collaborate on. See [CONTRIBUTING.md](CONTRIBUTING.md).
 
 ### Project vision (replanned)
 A free, collaborative platform for learning, practising and sharing healthier ways of

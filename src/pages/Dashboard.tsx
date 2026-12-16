@@ -11,12 +11,18 @@ import {
   Stack,
 } from '@mui/material';
 import LocalFloristRoundedIcon from '@mui/icons-material/LocalFloristRounded';
+import RestaurantRoundedIcon from '@mui/icons-material/RestaurantRounded';
 import OpacityRoundedIcon from '@mui/icons-material/OpacityRounded';
 import CheckCircleRoundedIcon from '@mui/icons-material/CheckCircleRounded';
 import ForestRoundedIcon from '@mui/icons-material/ForestRounded';
 import BookRoundedIcon from '@mui/icons-material/BookRounded';
 import DirectionsRunRoundedIcon from '@mui/icons-material/DirectionsRunRounded';
 import BedtimeRoundedIcon from '@mui/icons-material/BedtimeRounded';
+import HomeRoundedIcon from '@mui/icons-material/HomeRounded';
+import SentimentSatisfiedRoundedIcon from '@mui/icons-material/SentimentSatisfiedRounded';
+import HealthAndSafetyRoundedIcon from '@mui/icons-material/HealthAndSafetyRounded';
+import PublicRoundedIcon from '@mui/icons-material/PublicRounded';
+import MenuBookRoundedIcon from '@mui/icons-material/MenuBookRounded';
 import { PageHeader } from '../components/PageHeader';
 import { StatCard } from '../components/StatCard';
 import { MoodPicker } from '../components/MoodPicker';
@@ -33,12 +39,16 @@ import { todayKey, greeting, prettyDate } from '../lib/date';
 import { MOOD_EMOJI, MOOD_LABELS, currentStreak, habitDoneDates } from '../lib/stats';
 
 const QUICK = [
-  { path: '/mood', label: 'Mind & Mood', icon: <LocalFloristRoundedIcon /> },
-  { path: '/habits', label: 'Habits', icon: <CheckCircleRoundedIcon /> },
-  { path: '/nutrition', label: 'Hydration', icon: <OpacityRoundedIcon /> },
-  { path: '/journal', label: 'Journal', icon: <BookRoundedIcon /> },
+  { path: '/', label: 'My Life', icon: <HomeRoundedIcon /> },
+  { path: '/nature', label: 'Nature', icon: <ForestRoundedIcon /> },
+  { path: '/mood', label: 'Mind & Emotional', icon: <SentimentSatisfiedRoundedIcon /> },
   { path: '/movement', label: 'Movement', icon: <DirectionsRunRoundedIcon /> },
-  { path: '/sleep', label: 'Sleep', icon: <BedtimeRoundedIcon /> },
+  { path: '/nutrition', label: 'Food & Nutrition', icon: <RestaurantRoundedIcon /> },
+  { path: '/sleep', label: 'Rest & Sleep', icon: <BedtimeRoundedIcon /> },
+  { path: '/garden', label: 'Grow & Garden', icon: <LocalFloristRoundedIcon /> },
+  { path: '/health', label: 'Health Education', icon: <HealthAndSafetyRoundedIcon /> },
+  { path: '/learn', label: 'Learn & Discover', icon: <MenuBookRoundedIcon /> },
+  { path: '/commons', label: 'The Commons', icon: <PublicRoundedIcon /> },
 ];
 
 export default function Dashboard() {
@@ -76,7 +86,7 @@ export default function Dashboard() {
     <Box>
       <PageHeader
         title={greeting()}
-        subtitle="A little nature goes a long way — here's your day."
+        subtitle="Live well. Understand life. Reconnect with nature."
       />
 
       <Card sx={{ mb: 2, bgcolor: 'primary.main', color: '#fff' }}>
@@ -188,7 +198,8 @@ export default function Dashboard() {
       </Grid>
 
       <Typography variant="caption" color="text.secondary" sx={{ display: 'block', mt: 3 }}>
-        All data is stored locally on this device. WellMe is free and open-source.
+        All data is stored locally on this device. I'm Alive is free and
+        open-source (AGPL-3.0-or-later).
       </Typography>
     </Box>
   );

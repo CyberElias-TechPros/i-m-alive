@@ -97,7 +97,7 @@ clear distinction between community and professionally reviewed content.
 
 | Material                              | Proposed licence                        |
 | ------------------------------------- | -------------------------------------- |
-| Application source code               | AGPL-3.0-or-later *(decision pending)* |
+| Application source code               | AGPL-3.0-or-later *(adopted)*           |
 | Original articles & guides            | CC BY-SA 4.0                          |
 | Original illustrations & media        | CC BY-SA 4.0 where appropriate         |
 | Project-created datasets             | Explicit dataset licence (post-review) |
@@ -105,14 +105,13 @@ clear distinction between community and professionally reviewed content.
 | Third-party software / data / media  | Retain each upstream licence           |
 | Community contributions              | Contributor chooses from permitted licences |
 
-> **Decision pending:** the current repository applies the **MIT License**. The
-> replanned blueprint proposes **AGPL-3.0-or-later** for the code. This is being
-> confirmed before any licence change is applied (see the licence question in the
-> current planning discussion).
+> **Adopted:** the code is released under the **GNU AGPL-3.0-or-later** (full text in
+> [LICENSE](LICENSE)). This keeps the commons free even when the app is hosted as a
+> network service.
 
 ## Naming
 
-The name "WellMe" may conflict with an existing app-store listing; "I'm Alive" is
-also in use as a project name. No public release, domain purchase or trademark
-position should be finalised until checks are complete. The code currently ships
-under "WellMe" as a provisional label.
+The project is labelled **"I'm Alive"** as its working name (provisional). The name
+remains subject to trademark checks before any public release, domain purchase, or
+app-store listing. The codebase may still reference "WellMe" internally; both are
+provisional pending that check.

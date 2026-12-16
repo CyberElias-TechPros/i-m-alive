@@ -13,12 +13,12 @@ export default defineConfig({
       registerType: 'autoUpdate',
       includeAssets: ['icon.svg'],
       manifest: {
-        name: 'WellMe — Holistic Wellness',
-        short_name: 'WellMe',
+        name: "I'm Alive — Wellness & Nature Commons",
+        short_name: "I'm Alive",
         description:
-          'A free, offline-capable, nature-inspired holistic wellness companion.',
-        theme_color: '#2E7D5B',
-        background_color: '#F7F9F6',
+          'A free, open, nature-based holistic wellness companion. Local-first, offline-capable, AGPL-3.0.',
+        theme_color: '#2F6B4F',
+        background_color: '#F3F7F1',
         display: 'standalone',
         start_url: '/',
         icons: [

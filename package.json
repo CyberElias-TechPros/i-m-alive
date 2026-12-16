@@ -1,9 +1,9 @@
 {
-  "name": "wellme",
+  "name": "im-alive",
   "private": true,
   "version": "1.0.0",
   "type": "module",
-  "description": "WellMe — a free, offline-capable, nature-inspired holistic wellness companion (local-first PWA).",
+  "description": "I'm Alive — a free, open, nature-based holistic wellness commons (local-first PWA, AGPL-3.0-or-later).",
   "scripts": {
     "dev": "vite",
     "build": "vite build",

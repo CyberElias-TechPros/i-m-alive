@@ -129,7 +129,7 @@ export default function Settings() {
       </Alert>
 
       <Typography variant="caption" color="text.secondary" sx={{ display: 'block', mt: 2 }}>
-        WellMe 1.0 · local-first PWA · MIT-licensed & open for collaboration.
+        I'm Alive · local-first PWA · AGPL-3.0-or-later & open for collaboration.
         Content credits in ATTRIBUTIONS.md.
       </Typography>
 

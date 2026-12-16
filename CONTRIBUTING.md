@@ -13,7 +13,7 @@ contributions of all kinds — code, content, design, translation, testing, and 
 ## Licence
 
 By contributing, you agree that your contributions are licensed under the
-[MIT License](LICENSE) and that you have the right to grant that licence.
+[GNU AGPL-3.0-or-later](LICENSE) and that you have the right to grant that licence.
 
 ## Content contribution rules (important)
 

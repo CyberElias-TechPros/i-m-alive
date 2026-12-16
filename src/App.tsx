@@ -8,6 +8,9 @@ import Nutrition from './pages/Nutrition';
 import Sleep from './pages/Sleep';
 import Movement from './pages/Movement';
 import Nature from './pages/Nature';
+import Garden from './pages/Garden';
+import Health from './pages/Health';
+import Commons from './pages/Commons';
 import Learning from './pages/Learning';
 import Programmes from './pages/Programmes';
 import Progress from './pages/Progress';
@@ -26,6 +29,9 @@ export default function App() {
         <Route path="/sleep" element={<Sleep />} />
         <Route path="/movement" element={<Movement />} />
         <Route path="/nature" element={<Nature />} />
+        <Route path="/garden" element={<Garden />} />
+        <Route path="/health" element={<Health />} />
+        <Route path="/commons" element={<Commons />} />
         <Route path="/learning" element={<Learning />} />
         <Route path="/programmes" element={<Programmes />} />
         <Route path="/progress" element={<Progress />} />
