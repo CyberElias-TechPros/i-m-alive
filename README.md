@@ -1,5 +1,8 @@
 # i-m-alive
 I'm Alive
+
+> **WellMe** is an open-source, nature-based holistic wellness companion — free for anyone to use and to collaborate on. Code is released under the [MIT License](LICENSE); curated content draws on open-access sources credited in [ATTRIBUTIONS.md](ATTRIBUTIONS.md). It is a personal-wellbeing and open-collaboration tool, **not a medical device**. The working implementation lives in `src/` (see [DEVELOPMENT.md](DEVELOPMENT.md)).
+
 Absolutely. I want to turn this into something much bigger than a list of GitHub repositories.
 
 We're going to build **WellMe using an open-source-first, zero-budget development strategy**, where the knowledge, methodologies, software, tools, templates, frameworks and implementation resources are freely accessible.

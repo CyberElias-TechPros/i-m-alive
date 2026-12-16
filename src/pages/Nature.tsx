@@ -55,6 +55,9 @@ export default function Nature() {
                     <Typography variant="body2" color="text.secondary">
                       {a.description}
                     </Typography>
+                    <Typography variant="caption" color="success.main" sx={{ display: 'block', mt: 0.25 }}>
+                      ✦ {a.benefit}
+                    </Typography>
                     <Stack direction="row" spacing={1} sx={{ mt: 0.5 }} alignItems="center">
                       <Chip size="small" label={a.category} variant="outlined" />
                       <Chip size="small" label={`${a.durationMin} min`} variant="outlined" />

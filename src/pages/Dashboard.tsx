@@ -13,8 +13,10 @@ import {
 import LocalFloristRoundedIcon from '@mui/icons-material/LocalFloristRounded';
 import OpacityRoundedIcon from '@mui/icons-material/OpacityRounded';
 import CheckCircleRoundedIcon from '@mui/icons-material/CheckCircleRounded';
-import BookRoundedIcon from '@mui/icons-material/BookRounded';
 import ForestRoundedIcon from '@mui/icons-material/ForestRounded';
+import BookRoundedIcon from '@mui/icons-material/BookRounded';
+import DirectionsRunRoundedIcon from '@mui/icons-material/DirectionsRunRounded';
+import BedtimeRoundedIcon from '@mui/icons-material/BedtimeRounded';
 import { PageHeader } from '../components/PageHeader';
 import { StatCard } from '../components/StatCard';
 import { MoodPicker } from '../components/MoodPicker';
@@ -29,15 +31,14 @@ import {
 import { db } from '../db/database';
 import { todayKey, greeting, prettyDate } from '../lib/date';
 import { MOOD_EMOJI, MOOD_LABELS, currentStreak, habitDoneDates } from '../lib/stats';
-import { NAV } from '../navigation';
 
 const QUICK = [
   { path: '/mood', label: 'Mind & Mood', icon: <LocalFloristRoundedIcon /> },
   { path: '/habits', label: 'Habits', icon: <CheckCircleRoundedIcon /> },
   { path: '/nutrition', label: 'Hydration', icon: <OpacityRoundedIcon /> },
   { path: '/journal', label: 'Journal', icon: <BookRoundedIcon /> },
-  { path: '/nature', label: 'Nature', icon: <ForestRoundedIcon /> },
-  { path: '/sleep', label: 'Sleep', icon: <CheckCircleRoundedIcon /> },
+  { path: '/movement', label: 'Movement', icon: <DirectionsRunRoundedIcon /> },
+  { path: '/sleep', label: 'Sleep', icon: <BedtimeRoundedIcon /> },
 ];
 
 export default function Dashboard() {
@@ -61,6 +62,7 @@ export default function Dashboard() {
     (b, h) => Math.max(b, currentStreak(habitDoneDates(logs, h.id!))),
     0,
   );
+  const natureDone = nature.filter((n) => n.date === today).length;
 
   async function saveMood() {
     if (score == null) return;
@@ -72,7 +74,10 @@ export default function Dashboard() {
 
   return (
     <Box>
-      <PageHeader title={greeting()} subtitle={prettyDate(today)} />
+      <PageHeader
+        title={greeting()}
+        subtitle="A little nature goes a long way — here's your day."
+      />
 
       <Card sx={{ mb: 2, bgcolor: 'primary.main', color: '#fff' }}>
         <CardContent>
@@ -110,6 +115,30 @@ export default function Dashboard() {
         </CardContent>
       </Card>
 
+      <Card sx={{ mb: 2, borderColor: 'success.main' }} variant="outlined">
+        <CardContent>
+          <Stack direction="row" alignItems="center" spacing={1.5}>
+            <ForestRoundedIcon color="success" />
+            <Box sx={{ flexGrow: 1 }}>
+              <Typography fontWeight={700}>A nature moment today?</Typography>
+              <Typography variant="body2" color="text.secondary">
+                {natureDone > 0
+                  ? `${natureDone} already today — lovely.`
+                  : 'Five minutes outside can reset your whole day.'}
+              </Typography>
+            </Box>
+            <Button
+              variant="contained"
+              color="success"
+              component={RouterLink}
+              to="/nature"
+            >
+              Open Nature
+            </Button>
+          </Stack>
+        </CardContent>
+      </Card>
+
       <Grid container spacing={2} sx={{ mb: 2 }}>
         <Grid item xs={6} sm={3}>
           <StatCard
@@ -134,10 +163,10 @@ export default function Dashboard() {
         </Grid>
         <Grid item xs={6} sm={3}>
           <StatCard
-            label="Journal"
-            value={`${journals.length}`}
-            icon={<BookRoundedIcon fontSize="small" color="primary" />}
-            hint="entries"
+            label="Nature"
+            value={`${nature.length}`}
+            icon={<ForestRoundedIcon fontSize="small" color="success" />}
+            hint="moments"
           />
         </Grid>
       </Grid>
@@ -159,8 +188,7 @@ export default function Dashboard() {
       </Grid>
 
       <Typography variant="caption" color="text.secondary" sx={{ display: 'block', mt: 3 }}>
-        All data is stored locally on this device. {NAV.length - 5} more modules in
-        the menu.
+        All data is stored locally on this device. WellMe is free and open-source.
       </Typography>
     </Box>
   );

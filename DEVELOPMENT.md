@@ -1,7 +1,11 @@
 # WellMe — Development
 
-This is the **WellMe 1.0** implementation: a free, offline-capable, nature-inspired
-holistic wellness PWA, built per the strategy in `README.md`.
+This is the **WellMe 1.0** implementation: a free, offline-capable, **nature-based
+holistic wellness** PWA, built per the strategy in `README.md`.
+
+WellMe is **open source** — code under the [MIT License](LICENSE), and its curated
+content is drawn from open-access sources credited in [ATTRIBUTIONS.md](ATTRIBUTIONS.md).
+It is free for anyone to use and to collaborate on. See [CONTRIBUTING.md](CONTRIBUTING.md).
 
 ## Stack
 

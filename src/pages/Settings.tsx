@@ -122,14 +122,15 @@ export default function Settings() {
 
       <Divider sx={{ my: 2 }} />
       <Alert severity="warning">
-        WellMe is a general wellness companion for education and self-tracking. It is
-        not a medical device and does not provide diagnosis or treatment. If you are
-        in crisis or have a health concern, please contact a qualified professional
-        or local emergency services.
+        WellMe is a free, open-source, nature-based holistic wellness companion for
+        education and self-tracking. It is not a medical device and does not provide
+        diagnosis or treatment. If you are in crisis or have a health concern, please
+        contact a qualified professional or local emergency services.
       </Alert>
 
       <Typography variant="caption" color="text.secondary" sx={{ display: 'block', mt: 2 }}>
-        WellMe 1.0 · local-first PWA · zero-cost architecture.
+        WellMe 1.0 · local-first PWA · MIT-licensed & open for collaboration.
+        Content credits in ATTRIBUTIONS.md.
       </Typography>
 
       <Dialog open={confirmClear} onClose={() => setConfirmClear(false)}>

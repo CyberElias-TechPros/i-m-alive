@@ -1,15 +1,16 @@
 import { createTheme } from '@mui/material/styles';
 
-// Calm, nature-inspired "low-anxiety" wellness palette.
+// Calm, nature-inspired "low-anxiety" wellness palette — forest greens,
+// warm earth, and water teal, grounded in a soft leafy background.
 export const theme = createTheme({
   palette: {
     mode: 'light',
-    primary: { main: '#2E7D5B', light: '#5BA981', dark: '#1F5A3F' },
-    secondary: { main: '#E8A33D' },
-    success: { main: '#3C9D6E' },
-    info: { main: '#5B8FB5' },
-    background: { default: '#F7F9F6', paper: '#FFFFFF' },
-    text: { primary: '#1F2D27', secondary: '#5C6B63' },
+    primary: { main: '#2F6B4F', light: '#5C9A78', dark: '#1E4733' },
+    secondary: { main: '#D98E4A' },
+    success: { main: '#4F9D69' },
+    info: { main: '#4F8A9B' },
+    background: { default: '#F3F7F1', paper: '#FFFFFF' },
+    text: { primary: '#1C2A22', secondary: '#58685E' },
   },
   shape: { borderRadius: 16 },
   typography: {
