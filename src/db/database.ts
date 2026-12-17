@@ -91,6 +91,19 @@ export interface Setting {
   value: unknown;
 }
 
+/** A local contribution proposal for The Commons (reviewed before it ships). */
+export interface Contribution {
+  id?: number;
+  type: 'learning' | 'nature' | 'correction';
+  title: string;
+  body: string;
+  source?: string;
+  url?: string;
+  license?: string;
+  status: 'pending' | 'exported';
+  createdAt: number;
+}
+
 export interface WellMeDump {
   version: number;
   exportedAt: string;
@@ -106,6 +119,7 @@ export interface WellMeDump {
   foods: FoodRecord[];
   exercises: ExerciseRecord[];
   settings: Setting[];
+  contributions: Contribution[];
 }
 
 export class WellMeDB extends Dexie {
@@ -121,6 +135,7 @@ export class WellMeDB extends Dexie {
   foods!: Table<FoodRecord, string>;
   exercises!: Table<ExerciseRecord, string>;
   settings!: Table<Setting, string>;
+  contributions!: Table<Contribution, number>;
 
   constructor() {
     super('wellme');
@@ -139,6 +154,9 @@ export class WellMeDB extends Dexie {
     this.version(2).stores({
       foods: 'id, category',
       exercises: 'id, category, difficulty',
+    });
+    this.version(3).stores({
+      contributions: '++id, type, status, createdAt',
     });
   }
 }
@@ -175,6 +193,7 @@ export async function exportData(): Promise<WellMeDump> {
     foods,
     exercises,
     settings,
+    contributions,
   ] = await Promise.all([
     db.moods.toArray(),
     db.habits.toArray(),
@@ -188,9 +207,10 @@ export async function exportData(): Promise<WellMeDump> {
     db.foods.toArray(),
     db.exercises.toArray(),
     db.settings.toArray(),
+    db.contributions.toArray(),
   ]);
   return {
-    version: 2,
+    version: 3,
     exportedAt: new Date().toISOString(),
     moods,
     habits,
@@ -204,6 +224,7 @@ export async function exportData(): Promise<WellMeDump> {
     foods,
     exercises,
     settings,
+    contributions,
   };
 }
 
@@ -223,6 +244,7 @@ export async function importData(dump: WellMeDump): Promise<void> {
       db.foods,
       db.exercises,
       db.settings,
+      db.contributions,
     ],
     async () => {
       await Promise.all([
@@ -238,6 +260,7 @@ export async function importData(dump: WellMeDump): Promise<void> {
         db.foods.clear(),
         db.exercises.clear(),
         db.settings.clear(),
+        db.contributions.clear(),
       ]);
       await db.moods.bulkPut(dump.moods ?? []);
       await db.habits.bulkPut(dump.habits ?? []);
@@ -251,6 +274,7 @@ export async function importData(dump: WellMeDump): Promise<void> {
       await db.foods.bulkPut(dump.foods ?? []);
       await db.exercises.bulkPut(dump.exercises ?? []);
       await db.settings.bulkPut(dump.settings ?? []);
+      await db.contributions.bulkPut(dump.contributions ?? []);
     },
   );
 }
@@ -271,6 +295,7 @@ export async function clearAll(): Promise<void> {
       db.foods,
       db.exercises,
       db.settings,
+      db.contributions,
     ],
     async () => {
       await Promise.all([
@@ -286,6 +311,7 @@ export async function clearAll(): Promise<void> {
         db.foods.clear(),
         db.exercises.clear(),
         db.settings.clear(),
+        db.contributions.clear(),
       ]);
     },
   );

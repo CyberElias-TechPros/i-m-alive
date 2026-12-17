@@ -25,6 +25,7 @@ import { useHabitLogs, useHabits } from '../db/hooks';
 import { currentStreak, habitDoneDates } from '../lib/stats';
 import { lastNDays } from '../lib/date';
 import { seedLibraryIfEmpty } from '../db/database';
+import { useLanguage, translate } from '../i18n';
 
 function HideOnScroll({ children }: { children: React.ReactElement }) {
   const trigger = useScrollTrigger();
@@ -41,6 +42,7 @@ export function AppLayout() {
   const habits = useHabits();
   const logs = useHabitLogs();
   const days = lastNDays(7);
+  const [lang] = useLanguage();
 
   // One-time, idempotent seeding of the offline food & exercise library.
   useEffect(() => {
@@ -60,6 +62,25 @@ export function AppLayout() {
 
   return (
     <Box sx={{ minHeight: '100dvh', pb: 9 }}>
+      {/* Accessibility: keyboard users can jump straight to the page content. */}
+      <Box
+        component="a"
+        href="#main-content"
+        sx={{
+          position: 'absolute',
+          left: -9999,
+          top: 0,
+          zIndex: 2000,
+          p: 1.5,
+          bgcolor: 'primary.main',
+          color: 'primary.contrastText',
+          textDecoration: 'none',
+          fontWeight: 700,
+          '&:focus': { left: 0 },
+        }}
+      >
+        {translate(lang, 'app.skipToContent')}
+      </Box>
       <HideOnScroll>
         <AppBar position="sticky" color="primary" elevation={0}>
           <Toolbar>
@@ -93,6 +114,8 @@ export function AppLayout() {
 
       <Box
         component="main"
+        id="main-content"
+        tabIndex={-1}
         sx={{ px: { xs: 2, sm: 3 }, py: 2, maxWidth: 720, mx: 'auto' }}
       >
         <Typography variant="overline" color="text.secondary">
@@ -140,7 +163,10 @@ export function AppLayout() {
                   <ListItemIcon sx={{ color: selected ? 'primary.main' : 'inherit' }}>
                     {item.icon}
                   </ListItemIcon>
-                  <ListItemText primary={item.label} secondary={item.description} />
+                  <ListItemText
+                    primary={translate(lang, item.labelKey)}
+                    secondary={item.description}
+                  />
                 </ListItemButton>
               );
             })}

@@ -13,18 +13,24 @@ read the originals.
 
 | Source | What we draw on | Openness / licence (verify before reuse) |
 | --- | --- | --- |
-| **World Health Organization (WHO)** | Global physical-activity guidelines; self-care interventions | Usually CC BY-NC-SA 3.0 IGO |
-| **NICE (UK)** | Evidence-informed health & behaviour guidance | Open access; some OGL |
-| **MedlinePlus (U.S. NLM)** | Reliable, plain-language health education | U.S. public domain |
-| **Cochrane Library** | Systematic reviews / evidence evaluation | CC BY-NC-ND 4.0 (varies) |
-| **NHS (UK)** | Practical healthy-living information | Open government / CC |
-| **CDC (U.S.)** | Physical activity & chronic-disease prevention | U.S. public domain |
-| **Open mHealth** | Open health-data standards & tooling | Apache-2.0 / CC |
-| **OHDSI** | Health-data research & analytics ecosystem | Apache-2.0 |
-| **OpenMRS** | Open medical-record architecture (study only) | MPL-2.0 / GPL |
-| **HL7** | Healthcare interoperability standards | HL7 licence |
 | **University of Derby — Nature Connectedness** | Research on nature contact & wellbeing | Open-access research |
 | **The Lancet / Planetary Health** | Nature, environment & human health evidence | Open-access articles (CC) |
+| **IPBES** | Biodiversity & ecosystem-services assessments | Open-access |
+| **FAO** | Seasonal / whole-food nutrition & agricultural extension | Open-access |
+| **RHS / open horticulture** | Gardening & food-growing for wellbeing | Open-access (summarised) |
+| **GBIF** | Open biodiversity knowledge (link-out) | CC0 / CC BY / CC BY-NC |
+| **iNaturalist** | Community nature observation (link-out) | Open data |
+| **Plants of the World Online (Kew)** | Open botany reference (link-out) | Check reuse terms |
+| **OpenStreetMap** | Open map data (link-out) | ODbL (attribution) |
+| **Open mHealth** | Open health-data standards & tooling | Apache-2.0 / CC |
+| **wger** | Open fitness / workout data & tools | AGPL-3.0 (verify) |
+| **U.S. Department of Agriculture — FoodData Central (USDA FDC)** | Curated offline food reference (per-100g nutrition) | CC0 (public domain) |
+| **MoveKit (github.com/mshrisr/MoveKit)** | Inspiration for the offline bodyweight exercise library | CC BY 4.0 |
+
+> **Sourcing policy:** I'm Alive is nature-based. We deliberately avoid pharmaceutical,
+> clinical-trial and treatment-oriented sources. A general health authority is cited
+> only where it directly supports a nature-based point (e.g. physical activity in
+> nature, planetary health). See CONTENT_POLICY.md.
 | **U.S. Department of Agriculture — FoodData Central (USDA FDC)** | Curated offline food reference (per-100g nutrition) | CC0 (public domain) |
 | **MoveKit (github.com/mshrisr/MoveKit)** | Inspiration for the offline bodyweight exercise library | CC BY 4.0 |
 

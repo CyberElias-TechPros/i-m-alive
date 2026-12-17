@@ -1,6 +1,6 @@
 # Privacy Policy (commitments)
 
-WellMe is a **free, open wellness and nature commons**. These are our privacy
+I'm Alive is a **free, open wellness and nature commons**. These are our privacy
 commitments. A full legal policy must be completed and reviewed by a lawyer before
 launch.
 
@@ -9,6 +9,13 @@ launch.
 - **Local-first by default.** Your personal wellness records (mood, journal, habits,
   sleep, movement, nutrition logs) are stored on your own device. They are not sent
   to our servers unless you explicitly choose to contribute or sync.
+- **No account required.** Every feature works with no account, for free, on your
+  device. An optional account profile exists only so you can later reach your data
+  from another device; it never gates any feature, and it is stored locally until
+  cross-device sync ships.
+- **No keys, no quotas, no third-party calls.** The app makes no calls to external
+  APIs (no API keys, no quotas). Nature platforms (GBIF, iNaturalist, Pl@ntNet, OSM)
+  are plain links you choose to open.
 - **No surveillance business model.** We do not run ad networks and we do not sell
   personal data. Free means free, not ad-supported.
 - **Minimal collection.** We collect only what a feature needs, and we explain why.

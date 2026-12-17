@@ -1,14 +1,19 @@
-# WellMe — Development
+# I'm Alive — Development
 
-This is the **WellMe** implementation: a free, offline-capable, **nature-based
-holistic wellness** PWA, and the working prototype for the replanned **Open Wellness
-& Nature Commons** described in `README.md`.
+This is the **I'm Alive** implementation (formerly the "WellMe" prototype): a free,
+offline-capable, **nature-based holistic wellness** PWA, and the working prototype
+for the **Open Wellness & Nature Commons** described in `README.md`.
 
-WellMe / **I'm Alive** is **open source** — code under the
+I'm Alive is **open source** — code under the
 [GNU AGPL-3.0-or-later](LICENSE) (see [GOVERNANCE.md](GOVERNANCE.md)), with curated
-content drawn from open-access sources credited in [ATTRIBUTIONS.md](ATTRIBUTIONS.md)
-and [DATA_SOURCES.md](DATA_SOURCES.md). It is free for anyone to use and to
-collaborate on. See [CONTRIBUTING.md](CONTRIBUTING.md).
+content drawn from open-access, nature-based sources credited in
+[ATTRIBUTIONS.md](ATTRIBUTIONS.md) and [DATA_SOURCES.md](DATA_SOURCES.md). It is
+free for anyone to use and to collaborate on. See [CONTRIBUTING.md](CONTRIBUTING.md).
+
+Three standing rules govern the build (see GOVERNANCE.md): nature-based sources
+only (no pharmaceutical content), no API keys or quotas anywhere (fully offline),
+and no feature ever gated behind an account (the optional local profile is only
+for future cross-device access).
 
 ### Project vision (replanned)
 A free, collaborative platform for learning, practising and sharing healthier ways of
@@ -56,28 +61,43 @@ npm test           # vitest run
 
 ```
 src/
-  main.tsx            app entry (ThemeProvider, Router)
+  main.tsx            app entry (ThemeProvider, Router, ErrorBoundary)
   App.tsx             routes
   theme.ts            calm nature-inspired theme
-  navigation.tsx      the 10 WellMe modules
+  navigation.tsx      the 10 modules (nav + labels)
+  i18n/
+    index.ts          minimal i18n (EN/FR), persisted language, useLanguage
   db/
-    database.ts       Dexie schema, export/import/clear
+    database.ts       Dexie schema (v3 + contributions), export/import/clear
     hooks.ts          reactive useLiveQuery wrappers
   lib/
     date.ts           date helpers
     stats.ts          streaks, averages, sleep math
     content.ts        curated local content (nature, learning, programmes)
-  components/         layout, bottom nav, shared UI
+    rules.ts          wellness rules engine (suggestions)
+    recommend.ts      local, rules-based recommendations
+    notify.ts         defensive Web Notifications wrapper
+    libraryio.ts      offline library export/import
+    contribio.ts      contribution export/import (The Commons)
+    account.ts        optional local account profile (never gates features)
+    datasets/         bundled open data: foods, exercises, planting calendar
+  components/         layout, bottom nav, cards, AccountCard, ErrorBoundary
   pages/              one file per module
 src/test/setup.ts    jsdom + fake-indexeddb
+vercel.json          Vercel static deploy (SPA rewrites, sw.js no-cache)
 ```
 
 ## Modules
 
-Home · Mind & Mood · Habits · Journal · Nutrition (hydration + meals) · Sleep ·
-Movement · Nature · Learn · Programmes · Progress · Settings.
+My Life (dashboard) · Nature & Environment · Mind & Emotional · Movement ·
+Food & Nutrition · Rest & Sleep · Grow & Garden · Health Education ·
+Learn & Discover · The Commons (contribution workspace) · Habits & Routines ·
+Journal · Programmes · Progress · Settings (export/import, optional account,
+language, reminders).
 
 ## Tests
 
-`src/lib/stats.test.ts`, `src/db/database.test.ts`, `src/components/MoodPicker.test.tsx`.
+10 test files, 56 tests: `src/lib/{stats,rules,recommend,notify,libraryio,contribio,account}.test.ts`,
+`src/lib/datasets/datasets.test.ts`, `src/db/database.test.ts`,
+`src/components/MoodPicker.test.tsx`.
 CI runs `typecheck`, `test` and `build` on every push/PR (`.github/workflows/ci.yml`).

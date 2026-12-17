@@ -41,18 +41,19 @@ import {
 import { db } from '../db/database';
 import { todayKey, greeting, prettyDate } from '../lib/date';
 import { MOOD_EMOJI, MOOD_LABELS, currentStreak, habitDoneDates } from '../lib/stats';
+import { useLanguage, translate } from '../i18n';
 
 const QUICK = [
-  { path: '/', label: 'My Life', icon: <HomeRoundedIcon /> },
-  { path: '/nature', label: 'Nature', icon: <ForestRoundedIcon /> },
-  { path: '/mood', label: 'Mind & Emotional', icon: <SentimentSatisfiedRoundedIcon /> },
-  { path: '/movement', label: 'Movement', icon: <DirectionsRunRoundedIcon /> },
-  { path: '/nutrition', label: 'Food & Nutrition', icon: <RestaurantRoundedIcon /> },
-  { path: '/sleep', label: 'Rest & Sleep', icon: <BedtimeRoundedIcon /> },
-  { path: '/garden', label: 'Grow & Garden', icon: <LocalFloristRoundedIcon /> },
-  { path: '/health', label: 'Health Education', icon: <HealthAndSafetyRoundedIcon /> },
-  { path: '/learn', label: 'Learn & Discover', icon: <MenuBookRoundedIcon /> },
-  { path: '/commons', label: 'The Commons', icon: <PublicRoundedIcon /> },
+  { path: '/', label: 'My Life', labelKey: 'nav.myLife', icon: <HomeRoundedIcon /> },
+  { path: '/nature', label: 'Nature', labelKey: 'nav.nature', icon: <ForestRoundedIcon /> },
+  { path: '/mood', label: 'Mind & Emotional', labelKey: 'nav.mind', icon: <SentimentSatisfiedRoundedIcon /> },
+  { path: '/movement', label: 'Movement', labelKey: 'nav.movement', icon: <DirectionsRunRoundedIcon /> },
+  { path: '/nutrition', label: 'Food & Nutrition', labelKey: 'nav.nutrition', icon: <RestaurantRoundedIcon /> },
+  { path: '/sleep', label: 'Rest & Sleep', labelKey: 'nav.sleep', icon: <BedtimeRoundedIcon /> },
+  { path: '/garden', label: 'Grow & Garden', labelKey: 'nav.garden', icon: <LocalFloristRoundedIcon /> },
+  { path: '/health', label: 'Health Education', labelKey: 'nav.health', icon: <HealthAndSafetyRoundedIcon /> },
+  { path: '/learn', label: 'Learn & Discover', labelKey: 'nav.learn', icon: <MenuBookRoundedIcon /> },
+  { path: '/commons', label: 'The Commons', labelKey: 'nav.commons', icon: <PublicRoundedIcon /> },
 ];
 
 export default function Dashboard() {
@@ -65,6 +66,7 @@ export default function Dashboard() {
   const nature = useNatureLogs();
   const suggestions = useSuggestions();
   const recs = useRecommendations();
+  const [lang] = useLanguage();
 
   const [score, setScore] = useState<number | null>(null);
   const [saving, setSaving] = useState(false);
@@ -200,7 +202,7 @@ export default function Dashboard() {
             <Card variant="outlined">
               <CardActionArea component={RouterLink} to={q.path} sx={{ p: 2 }}>
                 <Box sx={{ color: 'primary.main', mb: 1 }}>{q.icon}</Box>
-                <Typography fontWeight={600}>{q.label}</Typography>
+                <Typography fontWeight={600}>{translate(lang, q.labelKey)}</Typography>
               </CardActionArea>
             </Card>
           </Grid>

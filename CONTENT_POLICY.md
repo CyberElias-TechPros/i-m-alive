@@ -9,6 +9,13 @@ WellMe is **general wellness education and self-tracking**, not medical treatmen
 must not diagnose disease, prescribe medicines, recommend stopping treatment, promise
 cures, or present itself as a replacement for a healthcare professional.
 
+**Nature-based sourcing mandate.** I'm Alive is a nature-based wellness commons. Content
+is drawn from nature-connected research, open-access environmental & planetary-health
+science, and open nature-technology projects. We do **not** source from pharmaceutical or
+clinical-treatment databases. A general health authority may be cited only where it
+directly supports a nature-based point (e.g. physical activity in nature, planetary
+health). Every item must link to and attribute its source.
+
 ## Evidence classification (display on every health article)
 
 - **Established guidance** — supported by recognised health authorities/guidelines.
@@ -37,6 +44,8 @@ reviewed claim, and a scientific finding are distinct and must be labelled.
 - "Guaranteed cure" language.
 - Unsafe plant-use, foraging-edibility, or "safe to touch" claims from image ID alone.
 - Unsupported high-risk health claims.
+- Pharmaceutical, supplement-as-medicine, or clinical-treatment claims, or sourcing
+  from pharmaceutical/clinical databases (see the nature-based sourcing mandate above).
 
 ## Safety guardrails
 

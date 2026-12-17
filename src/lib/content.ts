@@ -1,10 +1,12 @@
-// Curated, locally-bundled wellness content for WellMe.
+// Curated, locally-bundled wellness content for I'm Alive.
 //
-// WellMe frames wellbeing holistically and through a *connection-with-nature*
+// I'm Alive frames wellbeing holistically and through a *connection-with-nature*
 // lens. This file is the "curated local content" layer from the blueprint:
-// no external API, no network dependency, fully offline. Every learning item is
-// original plain-language summarisation + a link to an open-access source, with
-// its licence noted (see ATTRIBUTIONS.md). We never reproduce third-party text.
+// no external API, no network dependency, no API keys or quotas — fully offline.
+// Every learning item is original plain-language summarisation + a link to an
+// open-access, nature-based source, with its licence noted (see ATTRIBUTIONS.md).
+// We never reproduce third-party text, and we explicitly avoid pharmaceutical or
+// clinical-treatment sources (see CONTENT_POLICY.md).
 
 export type Topic =
   | 'Movement'
@@ -144,105 +146,35 @@ export interface LearningItem {
   topic: Topic;
 }
 
+// Curated, nature-based learning library.
+//
+// Sourcing policy (see CONTENT_POLICY.md and GOVERNANCE.md): I'm Alive is a
+// NATURE-based wellness commons. Content is drawn from nature-connected research,
+// open-access environmental & planetary-health science, and open nature-technology
+// projects — NOT pharmaceutical or clinical-treatment sources. A general health
+// authority is cited only where it directly supports a nature-based point (e.g.
+// physical activity in nature, planetary health). We never reproduce third-party
+// text; every item is an original plain-language summary with a source link.
+
 export const LEARNING_ITEMS: LearningItem[] = [
   {
-    id: 'learn-who-activity',
-    title: 'WHO guidelines on physical activity',
-    source: 'World Health Organization (open-access)',
-    url: 'https://www.who.int/publications/i/item/9789240015128',
-    license: 'CC BY-NC-SA 3.0 IGO',
-    summary:
-      'Weekly activity recommendations across populations, including older adults, children and people with chronic conditions.',
-    topic: 'Movement',
-  },
-  {
-    id: 'learn-cdc-move',
-    title: 'Physical activity for everyone',
-    source: 'U.S. CDC (public domain)',
-    url: 'https://www.cdc.gov/physicalactivity/index.html',
-    license: 'U.S. public domain',
-    summary:
-      'Plain-language guidance on moving more and sitting less, with weekly targets.',
-    topic: 'Movement',
-  },
-  {
-    id: 'learn-nhs-move',
-    title: 'Exercise — NHS healthy living',
-    source: 'NHS (UK, open gov)',
-    url: 'https://www.nhs.uk/live-well/exercise/',
-    license: 'Open government / CC',
-    summary:
-      'Practical, free ideas for building everyday movement into a normal week.',
-    topic: 'Movement',
-  },
-  {
-    id: 'learn-medline-hydration',
-    title: 'Water, hydration and health',
-    source: 'MedlinePlus, U.S. National Library of Medicine',
-    url: 'https://medlineplus.gov/waterandhealth.html',
-    license: 'U.S. public domain',
-    summary:
-      'Plain-language information on fluids, thirst and daily needs.',
-    topic: 'Nutrition',
-  },
-  {
-    id: 'learn-seasonal-eating',
-    title: 'Eating with the seasons',
-    source: 'Open-access public-health guidance',
-    license: 'Open-access (summarised)',
-    summary:
-      'Seasonal, plant-forward eating tends to be fresher, lower-cost and lighter on the planet — a nature-connected way to nourish yourself.',
-    topic: 'Nutrition',
-  },
-  {
-    id: 'learn-nice-sleep',
-    title: 'Better sleep — NICE guidance',
-    source: 'NICE (UK)',
-    url: 'https://www.nice.org.uk/guidance',
-    license: 'Open access',
-    summary:
-      'Evidence-informed, non-pharmacological approaches to sleep hygiene and routine.',
-    topic: 'Sleep',
-  },
-  {
-    id: 'learn-cdc-sleep',
-    title: 'How much sleep do I need?',
-    source: 'U.S. CDC (public domain)',
-    url: 'https://www.cdc.gov/sleep/index.html',
-    license: 'U.S. public domain',
-    summary:
-      'Age-based sleep recommendations and why consistent rest matters.',
-    topic: 'Sleep',
-  },
-  {
-    id: 'learn-cochrane-mindful',
-    title: 'Mindfulness for wellbeing (reviews)',
-    source: 'Cochrane Library (open-access reviews)',
-    url: 'https://www.cochranelibrary.com/',
-    license: 'CC BY-NC-ND 4.0',
-    summary:
-      'Systematic reviews examining the effects of mindfulness-based interventions.',
-    topic: 'Mind',
-  },
-  {
-    id: 'learn-who-selfcare',
-    title: 'WHO self-care interventions',
-    source: 'World Health Organization (open-access)',
-    url: 'https://www.who.int/publications/i/item/9789240094888',
-    license: 'CC BY-NC-SA 3.0 IGO',
-    summary:
-      'Guidance on responsible self-care and knowing when to seek professional support.',
-    topic: 'Mind',
-  },
-  {
-    id: 'learn-nature-mental',
-    title: 'Nature contact and mental health',
+    id: 'learn-nature-connectedness',
+    title: 'Nature connectedness',
     source: 'University of Derby — Nature Connectedness (open-access)',
     url: 'https://www.derby.ac.uk/research/nature-connectedness/',
     license: 'Open-access research',
     summary:
-      'How regular, meaningful contact with nature is associated with lower stress and better mood.',
+      'Regular, meaningful contact with nature is associated with lower stress, better mood and a stronger sense of belonging to the living world.',
     topic: 'Nature',
+  },
+  {
+    id: 'learn-green-exercise',
+    title: 'Green exercise',
+    source: 'Open-access behavioural-science research',
+    license: 'Open-access research',
+    summary:
+      'Physical activity done in natural settings often feels easier and lifts mood more than the same activity indoors. Move outside where you can.',
+    topic: 'Movement',
   },
   {
     id: 'learn-blue-space',
@@ -250,8 +182,27 @@ export const LEARNING_ITEMS: LearningItem[] = [
     source: 'Open-access environmental-health research',
     license: 'Open-access research',
     summary:
-      'Time near water (rivers, coasts, lakes) is consistently linked with calm and restored attention.',
+      'Time near water — rivers, coasts, lakes, even rain — is consistently linked with calm and restored attention.',
     topic: 'Nature',
+  },
+  {
+    id: 'learn-forest-bathing',
+    title: 'Forest bathing (shinrin-yoku)',
+    source: 'Open-access environmental-psychology research',
+    license: 'Open-access research',
+    summary:
+      'Slow, sensory time among trees is studied for its calming effects on the nervous system. No equipment, just attention.',
+    topic: 'Nature',
+  },
+  {
+    id: 'learn-biodiversity-wellbeing',
+    title: 'Biodiversity & human wellbeing',
+    source: 'IPBES (open-access assessment)',
+    url: 'https://ipbes.net/',
+    license: 'Open-access',
+    summary:
+      'The variety of life around us underpins the conditions we depend on — and living among richer nature supports our own wellbeing.',
+    topic: 'Connection',
   },
   {
     id: 'learn-planetary-health',
@@ -260,27 +211,84 @@ export const LEARNING_ITEMS: LearningItem[] = [
     url: 'https://www.thelancet.com/journals/lanplh/home',
     license: 'CC (open-access)',
     summary:
-      'Human health and the health of the living world are intertwined — caring for nature cares for us.',
+      'Human health and the health of the living world are intertwined: caring for nature is, in a real sense, caring for ourselves.',
     topic: 'Connection',
   },
   {
-    id: 'learn-green-exercise',
-    title: 'Green exercise',
-    source: 'Open-access behavioural-science research',
+    id: 'learn-seasonal-eating',
+    title: 'Eating with the seasons',
+    source: 'Open-access public-health & FAO guidance',
+    url: 'https://www.fao.org/',
+    license: 'Open-access (summarised)',
+    summary:
+      'Seasonal, plant-forward eating tends to be fresher, lower-cost and lighter on the planet — a nature-connected way to nourish yourself.',
+    topic: 'Nutrition',
+  },
+  {
+    id: 'learn-outdoor-light',
+    title: 'Daylight, movement & mood',
+    source: 'Open-access circadian & behavioural research',
     license: 'Open-access research',
     summary:
-      'Physical activity done in natural settings often feels easier and lifts mood more than the same activity indoors.',
+      'Daylight and outdoor movement help set a healthy body clock and steady mood. A short walk outside beats the same minutes indoors.',
+    topic: 'Movement',
+  },
+  {
+    id: 'learn-sleep-light',
+    title: 'Sleep & natural light',
+    source: 'Open-access sleep & circadian research',
+    license: 'Open-access research',
+    summary:
+      'Morning light and a calm, screen-light wind-down support the natural sleep–wake rhythm. Nature sets the pace.',
+    topic: 'Sleep',
+  },
+  {
+    id: 'learn-gardening',
+    title: 'Gardening & growing for wellbeing',
+    source: 'Open gardening & horticultural guidance (e.g. RHS, extension services)',
+    url: 'https://www.rhs.org.uk/',
+    license: 'Open-access (summarised)',
+    summary:
+      'Tending plants — even a windowsill herb — builds nurture, routine and a direct bond with the living world.',
+    topic: 'Nature',
+  },
+  {
+    id: 'learn-citizen-science',
+    title: 'Citizen science & nature',
+    source: 'GBIF & iNaturalist (open biodiversity platforms)',
+    url: 'https://www.gbif.org/',
+    license: 'Open data / open-access',
+    summary:
+      'Observing and recording local nature (birds, plants, insects) turns a walk into participation in global knowledge — no special tools required.',
+    topic: 'Nature',
+  },
+  {
+    id: 'learn-open-nature-tech',
+    title: 'Open nature-technology tools',
+    source: 'GBIF, iNaturalist, Pl@ntNet, Plants of the World Online, OpenStreetMap, wger, Open mHealth, OpenVitals',
+    url: 'https://www.openmhealth.org/',
+    license: 'See each project (CC / open-source)',
+    summary:
+      'A growing ecosystem of open, nature-centred projects lets us learn about and care for the living world transparently — the kind of foundation a free commons should build on.',
     topic: 'Connection',
   },
   {
-    id: 'learn-openmhealth',
-    title: 'Open health-data standards',
-    source: 'Open mHealth (Apache-2.0 / CC)',
-    url: 'https://www.openmhealth.org/',
-    license: 'Apache-2.0 / CC',
+    id: 'learn-traditional-knowledge',
+    title: 'Traditional & indigenous ecological knowledge',
+    source: 'Attributed cultural & community knowledge',
+    license: 'Attributed / cultural',
     summary:
-      'Open standards that let wellness data be portable and interoperable — the kind of foundation a transparent app should stand on.',
+      'Many communities hold deep, place-based knowledge of plants, seasons and stewardship. We credit it as cultural knowledge, not as medical advice.',
     topic: 'Connection',
+  },
+  {
+    id: 'learn-health-literacy',
+    title: 'Reading health information critically',
+    source: 'Open health-literacy guidance',
+    license: 'Open-access (summarised)',
+    summary:
+      'Learn to spot trustworthy sources, avoid overstated claims, and know when to consult a qualified professional. Nature-based living complements, never replaces, care.',
+    topic: 'Mind',
   },
 ];
 

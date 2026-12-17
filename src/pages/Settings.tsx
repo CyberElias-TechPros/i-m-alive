@@ -24,16 +24,19 @@ import UploadRoundedIcon from '@mui/icons-material/UploadRounded';
 import DeleteForeverRoundedIcon from '@mui/icons-material/DeleteForeverRounded';
 import NotificationsRoundedIcon from '@mui/icons-material/NotificationsRounded';
 import { PageHeader } from '../components/PageHeader';
+import { AccountCard } from '../components/AccountCard';
 import { exportData, importData, clearAll, db, type WellMeDump } from '../db/database';
 import { toLibraryJSON, parseLibraryJSON } from '../lib/libraryio';
 import { useDailyReminder } from '../db/hooks';
 import type { NotificationPermissionState } from '../lib/notify';
+import { LANGS, useLanguage, type Lang } from '../i18n';
 
 export default function Settings() {
   const [confirmClear, setConfirmClear] = useState(false);
   const [notice, setNotice] = useState<string | null>(null);
   const { enabled, hour, permission, setReminder, setReminderHour } =
     useDailyReminder();
+  const [lang, setLangFn] = useLanguage();
 
   const permLabel: Record<NotificationPermissionState, string> = {
     unsupported: 'Not supported',
@@ -78,7 +81,7 @@ export default function Settings() {
         await importData(dump);
         setNotice('Backup restored successfully.');
       } catch {
-        setNotice('Could not import that file — it may not be a WellMe backup.');
+        setNotice('Could not import that file — it may not be an I’m Alive backup.');
       }
     })();
   }
@@ -140,15 +143,44 @@ export default function Settings() {
         </Alert>
       )}
 
+      <AccountCard />
+
+      <Card sx={{ mb: 2 }}>
+        <CardContent>
+          <Typography fontWeight={700} gutterBottom>
+            Language
+          </Typography>
+          <Typography variant="body2" color="text.secondary" sx={{ mb: 1.5 }}>
+            The app works fully in either language. Content is added through the
+            Commons over time.
+          </Typography>
+          <FormControl size="small">
+            <Select
+              value={lang}
+              onChange={(e) => setLangFn(e.target.value as Lang)}
+              aria-label="Language"
+            >
+              {LANGS.map((l) => (
+                <MenuItem key={l.code} value={l.code}>
+                  {l.label}
+                </MenuItem>
+              ))}
+            </Select>
+          </FormControl>
+        </CardContent>
+      </Card>
+
       <Card sx={{ mb: 2 }}>
         <CardContent>
           <Typography fontWeight={700} gutterBottom>
             Data & privacy
           </Typography>
           <Typography variant="body2" color="text.secondary" sx={{ mb: 2 }}>
-            WellMe stores everything locally in your browser (IndexedDB). There is
-            no account and no server. Use export to keep a backup or move to another
-            device.
+            I'm Alive stores everything locally in your browser (IndexedDB). No
+            account is required and there is no server — every feature works offline
+            on this device, for free. An account profile above is optional and only
+            for reaching your data from another device later. Use export to keep a
+            backup or move to another device.
           </Typography>
           <Stack direction="row" spacing={1} flexWrap="wrap" useFlexGap>
             <Button startIcon={<DownloadRoundedIcon />} variant="contained" onClick={download}>
@@ -289,10 +321,10 @@ export default function Settings() {
 
       <Divider sx={{ my: 2 }} />
       <Alert severity="warning">
-        WellMe is a free, open-source, nature-based holistic wellness companion for
-        education and self-tracking. It is not a medical device and does not provide
-        diagnosis or treatment. If you are in crisis or have a health concern, please
-        contact a qualified professional or local emergency services.
+        I'm Alive is a free, open-source, nature-based holistic wellness companion
+        for education and self-tracking. It is not a medical device and does not
+        provide diagnosis or treatment. If you are in crisis or have a health
+        concern, please contact a qualified professional or local emergency services.
       </Alert>
 
       <Typography variant="caption" color="text.secondary" sx={{ display: 'block', mt: 2 }}>

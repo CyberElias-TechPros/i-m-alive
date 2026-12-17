@@ -33,6 +33,23 @@ contribute to, while keeping their personal health and wellness information priv
 8. **Cultural and ecological respect** — local foods, environments and traditions
    recognised; tradition is not presented as scientific proof.
 
+## Standing constraints (project owner decisions)
+
+These override any older planning note and apply to every contribution and phase:
+
+1. **Nature-based sourcing.** Content comes from nature-connected research,
+   open-access environmental & planetary-health science, and open nature-technology
+   projects — not pharmaceutical or clinical-treatment sources (a general health
+   authority is cited only where it directly supports a nature-based point).
+   See CONTENT_POLICY.md.
+2. **No API keys, no quotas.** The app runs local-first and offline. Biodiversity
+   platforms (GBIF, iNaturalist, Pl@ntNet, POWO, OSM) are link-outs only; their live
+   APIs are never called from the app. See DATA_SOURCES.md.
+3. **Account optional, everything free.** Every feature works with no account, on
+   the device, for free. An account profile is an opt-in reserved for future
+   cross-device access; it must never gate any feature.
+4. **AGPL-3.0-or-later** for code (adopted), open for collaboration.
+
 ## Roles & permissions
 
 A person may hold more than one role, but roles are granted deliberately. A
@@ -115,3 +132,23 @@ The project is labelled **"I'm Alive"** as its working name (provisional). The n
 remains subject to trademark checks before any public release, domain purchase, or
 app-store listing. The codebase may still reference "WellMe" internally; both are
 provisional pending that check.
+
+## Current status & open items
+
+Done (see ROADMAP.md for the full phase view):
+- ✅ Governance, editorial, privacy, security and content policies published.
+- ✅ Local-first PWA: full wellness system (dashboard, moods, habits, journal,
+  nutrition, sleep, movement, nature, garden, health education, learn, commons,
+  programmes, progress, settings) — free, offline, **no account required**.
+- ✅ Nature-based content reorientation; no-key sources only; attributions current.
+- ✅ Optional local account profile (cross-device sync reserved for Phase 4).
+- ✅ Contribution workspace (propose → export/import; reviewed before shipping).
+- ✅ i18n scaffold (EN/FR), PWA icons, local notifications, error boundary.
+
+Open (Phase 4+ backend work, not started):
+- 🟡 Accounts, roles and permissions enforcement (needs backend).
+- 🟡 Review queues, specialist verification, audit logs, content packs.
+- 🟡 Cross-device sync for the optional account (opt-in).
+- 🟡 Community discussion & moderation.
+- 🟡 Formal accessibility & mobile usability audit.
+- 🟡 Trademark/name check before public launch.

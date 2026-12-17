@@ -18,6 +18,7 @@ import SettingsRoundedIcon from '@mui/icons-material/SettingsRounded';
 export interface NavItem {
   path: string;
   label: string;
+  labelKey: string;
   icon: ReactNode;
   primary: boolean;
   description: string;
@@ -29,6 +30,7 @@ export const NAV: NavItem[] = [
   {
     path: '/',
     label: 'My Life',
+    labelKey: 'nav.myLife',
     icon: <HomeRoundedIcon />,
     primary: true,
     description: 'Your personal wellness dashboard',
@@ -36,6 +38,7 @@ export const NAV: NavItem[] = [
   {
     path: '/nature',
     label: 'Nature & Environment',
+    labelKey: 'nav.nature',
     icon: <ForestRoundedIcon />,
     primary: true,
     description: 'Reconnect with plants, animals and the outdoors',
@@ -43,6 +46,7 @@ export const NAV: NavItem[] = [
   {
     path: '/mood',
     label: 'Mind & Emotional',
+    labelKey: 'nav.mind',
     icon: <SentimentSatisfiedRoundedIcon />,
     primary: true,
     description: 'Mood, reflection and emotional resilience',
@@ -50,6 +54,7 @@ export const NAV: NavItem[] = [
   {
     path: '/movement',
     label: 'Movement',
+    labelKey: 'nav.movement',
     icon: <DirectionsRunRoundedIcon />,
     primary: true,
     description: 'Natural movement and physical function',
@@ -57,6 +62,7 @@ export const NAV: NavItem[] = [
   {
     path: '/learn',
     label: 'Learn & Discover',
+    labelKey: 'nav.learn',
     icon: <MenuBookRoundedIcon />,
     primary: true,
     description: 'Open-access wellness learning',
@@ -64,6 +70,7 @@ export const NAV: NavItem[] = [
   {
     path: '/nutrition',
     label: 'Food & Nutrition',
+    labelKey: 'nav.nutrition',
     icon: <RestaurantRoundedIcon />,
     primary: false,
     description: 'Nourishing, affordable, culturally appropriate food',
@@ -71,6 +78,7 @@ export const NAV: NavItem[] = [
   {
     path: '/sleep',
     label: 'Rest & Sleep',
+    labelKey: 'nav.sleep',
     icon: <BedtimeRoundedIcon />,
     primary: false,
     description: 'Sleep, recovery and daily rhythms',
@@ -78,6 +86,7 @@ export const NAV: NavItem[] = [
   {
     path: '/garden',
     label: 'Grow & Garden',
+    labelKey: 'nav.garden',
     icon: <LocalFloristRoundedIcon />,
     primary: false,
     description: 'Gardening, soil and food growing',
@@ -85,6 +94,7 @@ export const NAV: NavItem[] = [
   {
     path: '/health',
     label: 'Health Education',
+    labelKey: 'nav.health',
     icon: <HealthAndSafetyRoundedIcon />,
     primary: false,
     description: 'Everyday health literacy and prevention',
@@ -92,6 +102,7 @@ export const NAV: NavItem[] = [
   {
     path: '/commons',
     label: 'The Commons',
+    labelKey: 'nav.commons',
     icon: <PublicRoundedIcon />,
     primary: false,
     description: 'Community, contribution and open project',
@@ -99,6 +110,7 @@ export const NAV: NavItem[] = [
   {
     path: '/habits',
     label: 'Habits & Routines',
+    labelKey: 'nav.habits',
     icon: <CheckCircleRoundedIcon />,
     primary: false,
     description: 'Gentle daily rhythms (part of My Life)',
@@ -106,6 +118,7 @@ export const NAV: NavItem[] = [
   {
     path: '/journal',
     label: 'Journal',
+    labelKey: 'nav.journal',
     icon: <BookRoundedIcon />,
     primary: false,
     description: 'Private reflections (part of My Life)',
@@ -113,6 +126,7 @@ export const NAV: NavItem[] = [
   {
     path: '/programmes',
     label: 'Programmes',
+    labelKey: 'nav.programmes',
     icon: <SelfImprovementRoundedIcon />,
     primary: false,
     description: 'Nature-based wellness plans',
@@ -120,6 +134,7 @@ export const NAV: NavItem[] = [
   {
     path: '/progress',
     label: 'Progress',
+    labelKey: 'nav.progress',
     icon: <InsightsRoundedIcon />,
     primary: false,
     description: 'See your trends over time (part of My Life)',
@@ -127,6 +142,7 @@ export const NAV: NavItem[] = [
   {
     path: '/settings',
     label: 'Settings',
+    labelKey: 'nav.settings',
     icon: <SettingsRoundedIcon />,
     primary: false,
     description: 'Data, privacy & export',

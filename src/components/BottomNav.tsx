@@ -1,10 +1,12 @@
 import { BottomNavigation, BottomNavigationAction, Paper } from '@mui/material';
 import { useLocation, useNavigate } from 'react-router-dom';
 import { PRIMARY_NAV } from '../navigation';
+import { useLanguage, translate } from '../i18n';
 
 export function BottomNav() {
   const location = useLocation();
   const navigate = useNavigate();
+  const [lang] = useLanguage();
 
   const current =
     PRIMARY_NAV.find((n) =>
@@ -30,6 +32,7 @@ export function BottomNav() {
     >
       <BottomNavigation
         showLabels
+        aria-label="Primary navigation"
         value={current}
         onChange={(_, value) => navigate(value)}
         sx={{
@@ -40,7 +43,7 @@ export function BottomNav() {
         {PRIMARY_NAV.map((item) => (
           <BottomNavigationAction
             key={item.path}
-            label={item.label}
+            label={translate(lang, item.labelKey)}
             value={item.path}
             icon={item.icon}
           />
