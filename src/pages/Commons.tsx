@@ -21,6 +21,7 @@ import { useLiveQuery } from 'dexie-react-hooks';
 import { PageHeader } from '../components/PageHeader';
 import { db, type Contribution } from '../db/database';
 import { toContributionsJSON, parseContributionsJSON } from '../lib/contribio';
+import { useLanguage, translate } from '../i18n';
 
 const DOCS = [
   'GOVERNANCE.md — roles, permissions, contribution workflow',
@@ -39,6 +40,7 @@ const TYPE_LABELS: Record<Contribution['type'], string> = {
 };
 
 export default function Commons() {
+  const [lang] = useLanguage();
   const contributions = useLiveQuery(
     () => db.contributions.orderBy('createdAt').reverse().toArray(),
     [],
@@ -99,8 +101,8 @@ export default function Commons() {
   return (
     <Box>
       <PageHeader
-        title="The Commons"
-        subtitle="Community, contribution and the open project"
+        title={translate(lang, 'page.commons.title')}
+        subtitle={translate(lang, 'page.commons.subtitle')}
       />
 
       {notice && (

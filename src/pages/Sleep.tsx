@@ -22,12 +22,14 @@ import { EmptyState } from '../components/EmptyState';
 import { useSleepLogs } from '../db/hooks';
 import { db } from '../db/database';
 import { todayKey } from '../lib/date';
+import { useLanguage, translate } from '../i18n';
 import { sleepHours } from '../lib/stats';
 
 const QUALITY_LABELS = ['', 'Poor', 'Fair', 'Okay', 'Good', 'Great'];
 
 export default function Sleep() {
   const logs = useSleepLogs();
+  const [lang] = useLanguage();
   const [open, setOpen] = useState(false);
   const [bedtime, setBedtime] = useState('22:30');
   const [wakeTime, setWakeTime] = useState('07:00');
@@ -54,8 +56,8 @@ export default function Sleep() {
   return (
     <Box>
       <PageHeader
-        title="Sleep"
-        subtitle="Rest & recovery"
+        title={translate(lang, 'page.sleep.title')}
+        subtitle={translate(lang, 'page.sleep.subtitle')}
         action={
           <Button variant="contained" startIcon={<BedtimeRoundedIcon />} onClick={() => setOpen(true)}>
             Log night

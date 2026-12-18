@@ -152,6 +152,10 @@ either name until (a) a professional trademark search is completed and (b) the
 project owner selects a distinct, available name. This survey is informational,
 not legal advice.
 
+**Owner decision (December 2026):** keep both names provisional for now. Ship and
+develop under "I'm Alive"; no domains, listings, or marketing until a
+professional search and a final decision.
+
 ## Current status & open items
 
 Done (see ROADMAP.md for the full phase view):
@@ -172,8 +176,10 @@ Open (Phase 4+ backend work):
   `contributions.status` workflow exists in `supabase/migrations/0001_init.sql`;
   reviewer UI pending).
 - 🟡 Cross-device sync for the optional account — client code and RLS migration
-  are ready; activation waits on a Supabase project (free-tier 2-project org
-  limit reached; owner decision required).
+  are ready (`src/lib/sync.ts`, `supabase/migrations/0001_init.sql`) but
+  **inactive by owner decision (Dec 2026): skip for now**. The org's Supabase
+  free-tier limit (2 projects) is also reached. Revisit when wanted; until then
+  the app is 100% local.
 - 🟡 Community discussion & moderation.
 - 🟡 Formal accessibility & mobile usability audit (code-level pass done).
 - 🟡 Name decision — see the name-collision survey above; both provisional names

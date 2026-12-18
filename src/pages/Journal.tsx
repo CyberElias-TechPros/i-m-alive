@@ -21,10 +21,12 @@ import { EmptyState } from '../components/EmptyState';
 import { useJournals } from '../db/hooks';
 import { db } from '../db/database';
 import { todayKey, prettyDate } from '../lib/date';
+import { useLanguage, translate } from '../i18n';
 import { MOOD_EMOJI, MOOD_LABELS } from '../lib/stats';
 
 export default function Journal() {
   const journals = useJournals();
+  const [lang] = useLanguage();
   const [open, setOpen] = useState(false);
   const [title, setTitle] = useState('');
   const [body, setBody] = useState('');
@@ -52,8 +54,8 @@ export default function Journal() {
   return (
     <Box>
       <PageHeader
-        title="Journal"
-        subtitle="Private reflections, stored only on this device"
+        title={translate(lang, 'page.journal.title')}
+        subtitle={translate(lang, 'page.journal.subtitle')}
         action={
           <Button startIcon={<AddRoundedIcon />} variant="contained" onClick={() => setOpen(true)}>
             Write

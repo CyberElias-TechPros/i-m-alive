@@ -17,9 +17,11 @@ import { useNatureLogs } from '../db/hooks';
 import { db } from '../db/database';
 import { todayKey } from '../lib/date';
 import { NATURE_ACTIVITIES } from '../lib/content';
+import { useLanguage, translate } from '../i18n';
 
 export default function Nature() {
   const logs = useNatureLogs();
+  const [lang] = useLanguage();
   const [quickDone, setQuickDone] = useState(false);
   const doneToday = new Set(
     logs.filter((l) => l.date === todayKey()).map((l) => l.activityId),
@@ -51,8 +53,8 @@ export default function Nature() {
   return (
     <Box>
       <PageHeader
-        title="Nature"
-        subtitle="Outdoor activities & challenges"
+        title={translate(lang, 'page.nature.title')}
+        subtitle={translate(lang, 'page.nature.subtitle')}
         action={
           <Chip
             icon={<ForestRoundedIcon />}

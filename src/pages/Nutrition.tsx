@@ -21,6 +21,7 @@ import { useWaterLogs, useMeals, useFoods } from '../db/hooks';
 import { db } from '../db/database';
 import { todayKey, prettyDate } from '../lib/date';
 import type { MealType } from '../db/database';
+import { useLanguage, translate } from '../i18n';
 
 const GOAL_ML = 2000;
 const QUICK = [250, 500, 750];
@@ -31,6 +32,7 @@ export default function Nutrition() {
   const meals = useMeals();
   const foods = useFoods();
   const today = todayKey();
+  const [lang] = useLanguage();
   const [foodQuery, setFoodQuery] = useState('');
 
   const [meal, setMeal] = useState<MealType>('breakfast');
@@ -55,7 +57,10 @@ export default function Nutrition() {
 
   return (
     <Box>
-      <PageHeader title="Nutrition" subtitle="Hydration & meals" />
+      <PageHeader
+        title={translate(lang, 'page.nutrition.title')}
+        subtitle={translate(lang, 'page.nutrition.subtitle')}
+      />
 
       <Card sx={{ mb: 2, bgcolor: 'info.main', color: '#fff' }}>
         <CardContent>

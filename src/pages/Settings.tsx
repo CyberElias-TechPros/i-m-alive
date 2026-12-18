@@ -29,7 +29,7 @@ import { exportData, importData, clearAll, db, type WellMeDump } from '../db/dat
 import { toLibraryJSON, parseLibraryJSON } from '../lib/libraryio';
 import { useDailyReminder } from '../db/hooks';
 import type { NotificationPermissionState } from '../lib/notify';
-import { LANGS, useLanguage, type Lang } from '../i18n';
+import { LANGS, useLanguage, translate, type Lang } from '../i18n';
 
 export default function Settings() {
   const [confirmClear, setConfirmClear] = useState(false);
@@ -135,7 +135,10 @@ export default function Settings() {
 
   return (
     <Box>
-      <PageHeader title="Settings" subtitle="Your data, your device" />
+      <PageHeader
+        title={translate(lang, 'page.settings.title')}
+        subtitle={translate(lang, 'page.settings.subtitle')}
+      />
 
       {notice && (
         <Alert severity="info" sx={{ mb: 2 }} onClose={() => setNotice(null)}>

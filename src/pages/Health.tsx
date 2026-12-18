@@ -10,6 +10,7 @@ import {
 } from '@mui/material';
 import ForestRoundedIcon from '@mui/icons-material/ForestRounded';
 import { PageHeader } from '../components/PageHeader';
+import { useLanguage, translate } from '../i18n';
 
 // Health Education — nature-based wellness knowledge.
 //
@@ -113,11 +114,12 @@ const TOPICS: HealthTopic[] = [
 ];
 
 export default function Health() {
+  const [lang] = useLanguage();
   return (
     <Box>
       <PageHeader
-        title="Health Education"
-        subtitle="Nature-based wellness knowledge — education, not treatment"
+        title={translate(lang, 'page.health.title')}
+        subtitle={translate(lang, 'page.health.subtitle')}
       />
 
       <Alert severity="info" sx={{ mb: 2 }}>

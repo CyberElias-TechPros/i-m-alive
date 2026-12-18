@@ -13,6 +13,7 @@ import CalendarMonthRoundedIcon from '@mui/icons-material/CalendarMonthRounded';
 import { Link as RouterLink } from 'react-router-dom';
 import { PageHeader } from '../components/PageHeader';
 import { PLANTING_CALENDAR, monthPlan } from '../lib/datasets/planting';
+import { useLanguage, translate } from '../i18n';
 
 const PLANNED = [
   'Plant care & growth tracker',
@@ -24,12 +25,13 @@ const PLANNED = [
 export default function Garden() {
   const [month, setMonth] = useState(new Date().getMonth());
   const plan = monthPlan(month);
+  const [lang] = useLanguage();
 
   return (
     <Box>
       <PageHeader
-        title="Grow & Garden"
-        subtitle="Home gardening, soil, composting and food growing"
+        title={translate(lang, 'page.garden.title')}
+        subtitle={translate(lang, 'page.garden.subtitle')}
       />
       <Card sx={{ mb: 2 }}>
         <CardContent>

@@ -25,8 +25,13 @@ export function prettyDate(key: string): string {
   return format(dt, 'EEE, MMM d');
 }
 
-export function greeting(): string {
+export function greeting(lang: 'en' | 'fr' = 'en'): string {
   const h = new Date().getHours();
+  if (lang === 'fr') {
+    if (h < 12) return 'Bonjour';
+    if (h < 18) return 'Bon après-midi';
+    return 'Bonsoir';
+  }
   if (h < 12) return 'Good morning';
   if (h < 18) return 'Good afternoon';
   return 'Good evening';

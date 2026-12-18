@@ -14,8 +14,10 @@ import {
 } from '../db/hooks';
 import { lastNDays } from '../lib/date';
 import { MOOD_EMOJI, habitDoneDates, completionRate, average, sleepHours } from '../lib/stats';
+import { useLanguage, translate } from '../i18n';
 
 export default function Progress() {
+  const [lang] = useLanguage();
   const moods = useMoods();
   const habits = useHabits();
   const logs = useHabitLogs();
@@ -45,7 +47,10 @@ export default function Progress() {
 
   return (
     <Box>
-      <PageHeader title="Progress" subtitle="Your trends over time" />
+      <PageHeader
+        title={translate(lang, 'page.progress.title')}
+        subtitle={translate(lang, 'page.progress.subtitle')}
+      />
 
       <Grid container spacing={2} sx={{ mb: 2 }}>
         <Grid item xs={6} sm={3}>

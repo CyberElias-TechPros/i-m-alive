@@ -24,6 +24,7 @@ import { EmptyState } from '../components/EmptyState';
 import { useHabits, useHabitLogs } from '../db/hooks';
 import { db } from '../db/database';
 import { todayKey, lastNDays } from '../lib/date';
+import { useLanguage, translate } from '../i18n';
 import { currentStreak, habitDoneDates, completionRate } from '../lib/stats';
 
 const COLORS = ['#2E7D5B', '#E8A33D', '#5B8FB5', '#9C6ADE', '#E0607E', '#3C9D6E'];
@@ -32,6 +33,7 @@ export default function Habits() {
   const habits = useHabits();
   const logs = useHabitLogs();
   const today = todayKey();
+  const [lang] = useLanguage();
   const days = lastNDays(7);
 
   const [open, setOpen] = useState(false);
@@ -70,8 +72,8 @@ export default function Habits() {
   return (
     <Box>
       <PageHeader
-        title="Habits"
-        subtitle="Build gentle daily routines"
+        title={translate(lang, 'page.habits.title')}
+        subtitle={translate(lang, 'page.habits.subtitle')}
         action={
           <Button startIcon={<AddRoundedIcon />} variant="contained" onClick={() => setOpen(true)}>
             New

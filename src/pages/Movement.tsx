@@ -27,12 +27,14 @@ import { EmptyState } from '../components/EmptyState';
 import { useActivities, useExercises } from '../db/hooks';
 import { db } from '../db/database';
 import { todayKey, prettyDate } from '../lib/date';
+import { useLanguage, translate } from '../i18n';
 
 const SUGGESTED = ['Walk', 'Yoga', 'Cycle', 'Stretch', 'Swim', 'Dance'];
 
 export default function Movement() {
   const activities = useActivities();
   const exercises = useExercises();
+  const [lang] = useLanguage();
   const [open, setOpen] = useState(false);
   const [type, setType] = useState('Walk');
   const [duration, setDuration] = useState(20);
@@ -61,8 +63,8 @@ export default function Movement() {
   return (
     <Box>
       <PageHeader
-        title="Movement"
-        subtitle="Stay active your way"
+        title={translate(lang, 'page.movement.title')}
+        subtitle={translate(lang, 'page.movement.subtitle')}
         action={
           <Button variant="contained" startIcon={<AddRoundedIcon />} onClick={() => setOpen(true)}>
             Log

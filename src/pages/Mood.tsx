@@ -18,8 +18,10 @@ import { useMoods } from '../db/hooks';
 import { db } from '../db/database';
 import { lastNDays, prettyDate } from '../lib/date';
 import { MOOD_EMOJI, MOOD_LABELS, average } from '../lib/stats';
+import { useLanguage, translate } from '../i18n';
 
 export default function Mood() {
+  const [lang] = useLanguage();
   const moods = useMoods();
   const [score, setScore] = useState<number | null>(null);
   const [note, setNote] = useState('');
@@ -46,7 +48,10 @@ export default function Mood() {
 
   return (
     <Box>
-      <PageHeader title="Mind & Mood" subtitle="Check in with how you feel" />
+      <PageHeader
+        title={translate(lang, 'page.mood.title')}
+        subtitle={translate(lang, 'page.mood.subtitle')}
+      />
 
       <Card sx={{ mb: 2 }}>
         <CardContent>

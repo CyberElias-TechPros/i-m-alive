@@ -28,6 +28,7 @@ import {
   saveCustomProgramme,
   type CustomProgramme,
 } from '../lib/programmes';
+import { useLanguage, translate } from '../i18n';
 
 type ProgressMap = Record<string, boolean>;
 
@@ -43,6 +44,7 @@ export default function Programmes() {
   const setting = useLiveQuery(() => db.settings.get('programmeProgress'), [], undefined);
   const custom = useLiveQuery(() => getCustomProgrammes(), [], [] as CustomProgramme[]);
   const progress: ProgressMap = (setting?.value as ProgressMap) ?? {};
+  const [lang] = useLanguage();
 
   const [title, setTitle] = useState('');
   const [description, setDescription] = useState('');
@@ -81,7 +83,10 @@ export default function Programmes() {
 
   return (
     <Box>
-      <PageHeader title="Programmes" subtitle="Structured, self-paced wellness plans" />
+      <PageHeader
+        title={translate(lang, 'page.programmes.title')}
+        subtitle={translate(lang, 'page.programmes.subtitle')}
+      />
 
       {notice && (
         <Alert severity="info" sx={{ mb: 2 }} onClose={() => setNotice(null)}>

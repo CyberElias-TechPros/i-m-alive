@@ -76,7 +76,8 @@ These rules govern every phase and override older planning notes:
 - 🟡 Programme builders (first programmes bundled; builders pending).
 - 🟡 Nature discovery maps (needs offline map data without API keys — deferred).
 - ✅ Offline learning packs (bundled datasets + service-worker precache).
-- 🟡 More languages (i18n scaffold + EN/FR live; Commons powers further locales).
+- 🟡 More languages (EN/FR fully covers nav + all page headers/subtitles;
+  body copy and further locales come via the Commons contribution flow).
 - 🟡 Native Android/iOS; research & institutional partnerships.
 - **Deliverable:** a mature, extensible wellness ecosystem.
 
@@ -104,13 +105,19 @@ These rules govern every phase and override older planning notes:
 - ✅ Optional account (local profile only) — see Settings.
 - ✅ Contribution workspace in The Commons (local propose/export/import).
 - ✅ Health Education page with nature-based, open-access topics.
-- ✅ i18n scaffold (EN/FR) with language setting.
+- ✅ i18n (EN/FR): nav, dashboard quick links, all 15 page headers/subtitles and
+  greetings are translated; long-form body copy stays English until the Commons
+  localises it.
 - ✅ Vercel deployment config (`vercel.json`) — static build, SPA rewrites.
-- 🟡 Backend collaboration (accounts, roles, review queues, content packs,
-  cross-device sync) — Phase 4 work, not started.
+  **Deploy pending:** the Vercel GitHub connection must include
+  CyberElias-TechPros/i-m-alive (owner to fix, then say "deploy it").
+- 🟡 Backend collaboration: sync client + RLS migration built but **inactive by
+  owner decision (Dec 2026) — skip for now**; roles/reviewer UI/content packs
+  remain Phase 4 work.
 - 🟡 Formal accessibility & mobile usability audit (automated/code-level pass
   done: labels, focus management, reduced motion, lang sync; device testing
   still pending).
 - 🟡 Trademark/name check — **survey done, risk found**: "I'm Alive" collides with
   at least two active check-in/safety apps (see GOVERNANCE.md naming section).
-  A distinct name + professional search required before any public launch.
+  **Owner decision (Dec 2026):** keep both names provisional; no domains,
+  listings or marketing until a professional search and final choice.

@@ -4,11 +4,16 @@ import MenuBookRoundedIcon from '@mui/icons-material/MenuBookRounded';
 import SpaRoundedIcon from '@mui/icons-material/SpaRounded';
 import { PageHeader } from '../components/PageHeader';
 import { LEARNING_ITEMS, PRINCIPLES } from '../lib/content';
+import { useLanguage, translate } from '../i18n';
 
 export default function Learning() {
+  const [lang] = useLanguage();
   return (
     <Box>
-      <PageHeader title="Learn & Discover" subtitle="Open-access wellness, the nature-based way" />
+      <PageHeader
+        title={translate(lang, 'page.learn.title')}
+        subtitle={translate(lang, 'page.learn.subtitle')}
+      />
 
       <Typography variant="subtitle1" fontWeight={700} sx={{ mb: 1 }}>
         Nature-based principles

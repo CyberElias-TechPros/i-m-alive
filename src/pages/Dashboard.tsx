@@ -93,8 +93,8 @@ export default function Dashboard() {
   return (
     <Box>
       <PageHeader
-        title={greeting()}
-        subtitle="Live well. Understand life. Reconnect with nature."
+        title={greeting(lang)}
+        subtitle={translate(lang, 'page.dashboard.subtitle')}
       />
 
       <Card sx={{ mb: 2, bgcolor: 'primary.main', color: '#fff' }}>
