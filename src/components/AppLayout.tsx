@@ -1,4 +1,4 @@
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useRef } from 'react';
 import { Outlet, useLocation, Link } from 'react-router-dom';
 import { motion } from 'framer-motion';
 import {
@@ -50,6 +50,17 @@ export function AppLayout() {
       /* offline library is optional; ignore seeding errors */
     });
   }, []);
+
+  // Accessibility: on SPA navigation, move focus to the main content so keyboard
+  // and screen-reader users land on the new page (skip the initial load).
+  const firstRender = useRef(true);
+  useEffect(() => {
+    if (firstRender.current) {
+      firstRender.current = false;
+      return;
+    }
+    document.getElementById('main-content')?.focus();
+  }, [location.pathname]);
 
   const overallStreak = habits.reduce((best, h) => {
     const s = currentStreak(habitDoneDates(logs, h.id!));

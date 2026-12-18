@@ -5,7 +5,7 @@
 // incrementally — missing keys fall back to English. Content (learning items,
 // datasets) is authored in English and localised later via the Commons.
 
-import { useCallback } from 'react';
+import { useCallback, useEffect } from 'react';
 import { useLiveQuery } from 'dexie-react-hooks';
 import { db } from '../db/database';
 
@@ -89,6 +89,11 @@ export function useLanguage(): [Lang, (l: Lang) => void] {
       [],
       'en' as Lang,
     ) ?? 'en';
+  // Keep the document language in sync so screen readers pronounce content
+  // correctly (accessibility).
+  useEffect(() => {
+    document.documentElement.lang = lang;
+  }, [lang]);
   const set = useCallback((l: Lang) => {
     void setLang(l);
   }, []);

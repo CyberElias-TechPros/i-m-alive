@@ -133,6 +133,25 @@ remains subject to trademark checks before any public release, domain purchase, 
 app-store listing. The codebase may still reference "WellMe" internally; both are
 provisional pending that check.
 
+### Name-collision survey (December 2026 — not legal advice)
+
+A web search for app-store and trademark conflicts found **significant collisions
+for "I'm Alive" in exactly our category**:
+
+| Conflict | What it is | Risk |
+| --- | --- | --- |
+| **I'm Alive — Daily Check-In** (imalive.co, Mendios Technologies / WebMobi, India) | Active safety check-in app on the App Store (id6758555169, v2.6.x) and Google Play; its ToS asserts ownership of "trademarks, service marks and logos" | **High** — same category (health/wellness mobile app), actively shipped, asserts marks |
+| **I'm Alive — IA** (Google Play, I'M ALIVE LLC, US) | Active welfare-monitoring/check-in app | **High** — same category, same name |
+| **I'm Alive** (CANSA/MyLife, South Africa) | 2022 fundraising campaign name | Medium — marketing use, not software |
+| **I'M ALIVE!** (US reg. 3377828, Florida Aquatic Nurseries) | Live aquarium plants (class 31) — **cancelled** 2014 | Low — different class, dead mark |
+| **WellMe: Track & Boost Wellness** (App Store) | Existing wellness tracker using our former working name | High for "WellMe" |
+
+**Conclusion:** both provisional names carry real app-store collision risk. Do
+**not** purchase domains, publish app-store listings, or print marketing under
+either name until (a) a professional trademark search is completed and (b) the
+project owner selects a distinct, available name. This survey is informational,
+not legal advice.
+
 ## Current status & open items
 
 Done (see ROADMAP.md for the full phase view):
@@ -141,14 +160,22 @@ Done (see ROADMAP.md for the full phase view):
   nutrition, sleep, movement, nature, garden, health education, learn, commons,
   programmes, progress, settings) — free, offline, **no account required**.
 - ✅ Nature-based content reorientation; no-key sources only; attributions current.
-- ✅ Optional local account profile (cross-device sync reserved for Phase 4).
+- ✅ Optional local account profile + opt-in cross-device sync client
+  (email OTP, push/pull dump, RLS migration; activation pending backend project).
 - ✅ Contribution workspace (propose → export/import; reviewed before shipping).
 - ✅ i18n scaffold (EN/FR), PWA icons, local notifications, error boundary.
 
-Open (Phase 4+ backend work, not started):
-- 🟡 Accounts, roles and permissions enforcement (needs backend).
-- 🟡 Review queues, specialist verification, audit logs, content packs.
-- 🟡 Cross-device sync for the optional account (opt-in).
+Open (Phase 4+ backend work):
+- 🟡 Accounts, roles and permissions enforcement (schema drafted; reviewer UI
+  pending).
+- 🟡 Review queues, specialist verification, audit logs, content packs (the
+  `contributions.status` workflow exists in `supabase/migrations/0001_init.sql`;
+  reviewer UI pending).
+- 🟡 Cross-device sync for the optional account — client code and RLS migration
+  are ready; activation waits on a Supabase project (free-tier 2-project org
+  limit reached; owner decision required).
 - 🟡 Community discussion & moderation.
-- 🟡 Formal accessibility & mobile usability audit.
-- 🟡 Trademark/name check before public launch.
+- 🟡 Formal accessibility & mobile usability audit (code-level pass done).
+- 🟡 Name decision — see the name-collision survey above; both provisional names
+  carry app-store risk. Professional search + owner selection required before
+  public launch.

@@ -16,6 +16,12 @@ launch.
 - **No keys, no quotas, no third-party calls.** The app makes no calls to external
   APIs (no API keys, no quotas). Nature platforms (GBIF, iNaturalist, Pl@ntNet, OSM)
   are plain links you choose to open.
+- **Sync only when you ask for it.** Cross-device sync is opt-in: you request an
+  email sign-in code, then explicitly tap "Back up now". The backup is the same
+  JSON as a Settings export, stored in a personal, row-level-security-protected
+  table (Supabase/Postgres) that only your signed-in account can read. "Restore"
+  replaces the current device's data and warns you first. Signing out stops all
+  uploads; the app continues to work locally.
 - **No surveillance business model.** We do not run ad networks and we do not sell
   personal data. Free means free, not ad-supported.
 - **Minimal collection.** We collect only what a feature needs, and we explain why.

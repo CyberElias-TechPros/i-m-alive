@@ -177,9 +177,9 @@ export default function Settings() {
           </Typography>
           <Typography variant="body2" color="text.secondary" sx={{ mb: 2 }}>
             I'm Alive stores everything locally in your browser (IndexedDB). No
-            account is required and there is no server — every feature works offline
-            on this device, for free. An account profile above is optional and only
-            for reaching your data from another device later. Use export to keep a
+            account is required — every feature works offline on this device, for
+            free. Nothing ever leaves this device unless you explicitly sign in to
+            the optional sync above and tap Back up. Use export to keep a file
             backup or move to another device.
           </Typography>
           <Stack direction="row" spacing={1} flexWrap="wrap" useFlexGap>

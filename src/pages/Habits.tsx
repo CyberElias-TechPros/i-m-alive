@@ -159,6 +159,8 @@ export default function Habits() {
               <IconButton
                 key={c}
                 onClick={() => setColor(c)}
+                aria-label={`Select colour ${c}`}
+                aria-pressed={color === c}
                 sx={{
                   bgcolor: c,
                   border: color === c ? '2px solid #1F2D27' : '2px solid transparent',

@@ -55,7 +55,12 @@ These rules govern every phase and override older planning notes:
 ## Phase 4 — Open knowledge commons
 - ✅ Contribution workspace (local propose → export/import JSON, reviewed before
   shipping — see Commons).
-- 🟡 Content review queues; specialist verification (needs collaboration backend).
+- ✅ Optional cross-device sync client (email OTP sign-in, push/pull of the
+  Settings-export dump; inert without deployer keys) + SQL migration with RLS
+  (`supabase/migrations/0001_init.sql`). Activation pending a Supabase project —
+  the org's free-tier limit (2 projects) is reached.
+- 🟡 Content review queues; specialist verification (schema ready in the
+  migration — `contributions.status` workflow; reviewer UI pending).
 - 🟡 Public knowledge library & content packs (bundled datasets live; community
   packs pending review queues).
 - 🟡 Community translations (i18n scaffold live: EN/FR UI strings; Commons
@@ -103,5 +108,9 @@ These rules govern every phase and override older planning notes:
 - ✅ Vercel deployment config (`vercel.json`) — static build, SPA rewrites.
 - 🟡 Backend collaboration (accounts, roles, review queues, content packs,
   cross-device sync) — Phase 4 work, not started.
-- 🟡 Formal accessibility & mobile usability audit.
-- 🟡 Trademark/name check before public launch.
+- 🟡 Formal accessibility & mobile usability audit (automated/code-level pass
+  done: labels, focus management, reduced motion, lang sync; device testing
+  still pending).
+- 🟡 Trademark/name check — **survey done, risk found**: "I'm Alive" collides with
+  at least two active check-in/safety apps (see GOVERNANCE.md naming section).
+  A distinct name + professional search required before any public launch.
