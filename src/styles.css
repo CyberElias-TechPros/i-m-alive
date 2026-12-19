@@ -1,0 +1,19 @@
+/* Global accessibility styles for I'm Alive. */
+
+/* Respect the OS reduced-motion preference for CSS-driven animation. */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* The skip-link target receives programmatic focus; no visible ring needed
+   there because keyboard users just arrived from the visible skip link. */
+#main-content:focus {
+  outline: none;
+}

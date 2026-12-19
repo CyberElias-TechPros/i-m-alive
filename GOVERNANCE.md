@@ -1,0 +1,187 @@
+# Governance — WellMe / I'm Alive (Open Wellness & Nature Commons)
+
+WellMe is being replanned as a **free, collaborative, nature-centred whole-life
+wellness commons**: a public resource people can learn from, use, improve and
+contribute to, while keeping their personal health and wellness information private.
+
+> **Name note:** "WellMe" is the working name used in the current codebase. The
+> replanned vision also uses "I'm Alive". Both are **provisional** until name and
+> trademark checks are completed. See the naming section below.
+
+## Mission & vision
+
+- **Mission:** Make reliable, practical knowledge about healthy living accessible
+  to everyone, regardless of income, location, age, experience or ability.
+- **Vision:** A global, community-maintained library and set of tools that help
+  people understand their bodies, eat well, move, rest, reconnect with nature,
+  and learn from credible research and qualified professionals.
+
+## Guiding principles
+
+1. **Whole-person wellness** — physical, mental, emotional, social and
+   environmental wellbeing are connected.
+2. **Nature connection** — nature is part of the learning and lifestyle approach,
+   not just a background theme.
+3. **Evidence before popularity** — community contributions welcome, but popular
+   claims are not automatically health guidance.
+4. **Accessible to everyone** — free core access, low-bandwidth, mobile-first,
+   plain language, inclusive.
+5. **Personal privacy** — personal wellness records are private by default.
+6. **Open collaboration** — contribute knowledge, code, translations, research.
+7. **No unnecessary commercialisation** — no paywall for essential knowledge or
+   basic tools.
+8. **Cultural and ecological respect** — local foods, environments and traditions
+   recognised; tradition is not presented as scientific proof.
+
+## Standing constraints (project owner decisions)
+
+These override any older planning note and apply to every contribution and phase:
+
+1. **Nature-based sourcing.** Content comes from nature-connected research,
+   open-access environmental & planetary-health science, and open nature-technology
+   projects — not pharmaceutical or clinical-treatment sources (a general health
+   authority is cited only where it directly supports a nature-based point).
+   See CONTENT_POLICY.md.
+2. **No API keys, no quotas.** The app runs local-first and offline. Biodiversity
+   platforms (GBIF, iNaturalist, Pl@ntNet, POWO, OSM) are link-outs only; their live
+   APIs are never called from the app. See DATA_SOURCES.md.
+3. **Account optional, everything free.** Every feature works with no account, on
+   the device, for free. An account profile is an opt-in reserved for future
+   cross-device access; it must never gate any feature.
+4. **AGPL-3.0-or-later** for code (adopted), open for collaboration.
+
+## Roles & permissions
+
+A person may hold more than one role, but roles are granted deliberately. A
+contributor does not automatically become a reviewer.
+
+| Role               | Permissions                                                                    |
+| ------------------ | ------------------------------------------------------------------------------ |
+| Visitor            | Browse public content, use public learning materials and local wellness tools  |
+| Registered member  | Save preferences, follow learning paths, participate in discussions            |
+| Contributor        | Submit articles, recipes, translations, resources and corrections              |
+| Subject specialist | Provide professional/specialist reviews within verified scope                  |
+| Content reviewer   | Review submissions for quality, safety, accuracy and licensing                |
+| Domain editor      | Maintain an assigned subject area and coordinate its content                  |
+| Moderator          | Handle reports, abuse, spam and community conduct                             |
+| Administrator      | Manage users, roles, settings and security                                    |
+| Project owner      | Governance, releases, high-level administration and direction                  |
+
+### Permission matrix (summary)
+
+| Capability                | Visitor | Member | Contributor | Reviewer | Moderator | Admin |
+| ------------------------- | ------- | ------ | ----------- | -------- | --------- | ----- |
+| Read public content       | Yes     | Yes    | Yes         | Yes      | Yes       | Yes   |
+| Use private local tools   | Yes     | Yes    | Yes         | Yes      | Yes       | Yes   |
+| Submit public content     | No      | Limited| Yes         | Yes      | Yes       | Yes   |
+| Publish public content    | No      | No     | No          | Approved | No        | Yes   |
+| Review health claims      | No      | No     | No          | In scope | No        | Yes   |
+| Moderate discussions      | No      | No     | No          | No       | Yes       | Yes   |
+| Suspend accounts          | No      | No     | No          | No       | Limited   | Yes   |
+| Grant staff roles         | No      | No     | No          | No       | No        | Yes   |
+
+A specialist may only review within their verified competence (e.g. a nutrition
+professional may not certify unrelated clinical claims).
+
+## Contribution workflow
+
+1. **Submit** — article, correction, recipe, observation, resource or translation.
+2. **Automated checks** — required fields, duplicates, spam, source links,
+   licensing, prohibited claims.
+3. **Editorial review** — clarity, relevance, evidence, attribution.
+4. **Specialist review** (when required) — health/nutrition/exercise content goes
+   to a qualified reviewer.
+5. **Approval & publication** — with attribution, sources and version history.
+6. **Ongoing maintenance** — readers report errors; editors update or withdraw.
+
+## Content risk classification
+
+| Level      | Examples                                                              | Required review                      |
+| ---------- | --------------------------------------------------------------------- | ----------------------------------- |
+| Low        | Nature journaling, gardening experiences, lifestyle reflections       | Editorial                           |
+| Moderate   | Exercise routines, general nutrition, sleep guidance                  | Editorial + relevant specialist     |
+| High       | Disease-prevention, supplement, pregnancy, therapeutic-diet claims    | Qualified professional review        |
+| Prohibited | Diagnosis, prescriptions, cures, unsafe plant-use claims               | Reject or remove                    |
+
+## Community protection
+
+Terms of use, privacy policy, code of conduct, contributor agreement, copyright/
+licence declaration, reporting & appeals, conflict-of-interest declarations for
+reviewers, editorial independence, version history and correction records, and a
+clear distinction between community and professionally reviewed content.
+
+## Licensing model (proposed)
+
+| Material                              | Proposed licence                        |
+| ------------------------------------- | -------------------------------------- |
+| Application source code               | AGPL-3.0-or-later *(adopted)*           |
+| Original articles & guides            | CC BY-SA 4.0                          |
+| Original illustrations & media        | CC BY-SA 4.0 where appropriate         |
+| Project-created datasets             | Explicit dataset licence (post-review) |
+| Personal journals & wellness records  | Private; never auto-published          |
+| Third-party software / data / media  | Retain each upstream licence           |
+| Community contributions              | Contributor chooses from permitted licences |
+
+> **Adopted:** the code is released under the **GNU AGPL-3.0-or-later** (full text in
+> [LICENSE](LICENSE)). This keeps the commons free even when the app is hosted as a
+> network service.
+
+## Naming
+
+The project is labelled **"I'm Alive"** as its working name (provisional). The name
+remains subject to trademark checks before any public release, domain purchase, or
+app-store listing. The codebase may still reference "WellMe" internally; both are
+provisional pending that check.
+
+### Name-collision survey (December 2026 — not legal advice)
+
+A web search for app-store and trademark conflicts found **significant collisions
+for "I'm Alive" in exactly our category**:
+
+| Conflict | What it is | Risk |
+| --- | --- | --- |
+| **I'm Alive — Daily Check-In** (imalive.co, Mendios Technologies / WebMobi, India) | Active safety check-in app on the App Store (id6758555169, v2.6.x) and Google Play; its ToS asserts ownership of "trademarks, service marks and logos" | **High** — same category (health/wellness mobile app), actively shipped, asserts marks |
+| **I'm Alive — IA** (Google Play, I'M ALIVE LLC, US) | Active welfare-monitoring/check-in app | **High** — same category, same name |
+| **I'm Alive** (CANSA/MyLife, South Africa) | 2022 fundraising campaign name | Medium — marketing use, not software |
+| **I'M ALIVE!** (US reg. 3377828, Florida Aquatic Nurseries) | Live aquarium plants (class 31) — **cancelled** 2014 | Low — different class, dead mark |
+| **WellMe: Track & Boost Wellness** (App Store) | Existing wellness tracker using our former working name | High for "WellMe" |
+
+**Conclusion:** both provisional names carry real app-store collision risk. Do
+**not** purchase domains, publish app-store listings, or print marketing under
+either name until (a) a professional trademark search is completed and (b) the
+project owner selects a distinct, available name. This survey is informational,
+not legal advice.
+
+**Owner decision (December 2026):** keep both names provisional for now. Ship and
+develop under "I'm Alive"; no domains, listings, or marketing until a
+professional search and a final decision.
+
+## Current status & open items
+
+Done (see ROADMAP.md for the full phase view):
+- ✅ Governance, editorial, privacy, security and content policies published.
+- ✅ Local-first PWA: full wellness system (dashboard, moods, habits, journal,
+  nutrition, sleep, movement, nature, garden, health education, learn, commons,
+  programmes, progress, settings) — free, offline, **no account required**.
+- ✅ Nature-based content reorientation; no-key sources only; attributions current.
+- ✅ Optional local account profile + opt-in cross-device sync client
+  (email OTP, push/pull dump, RLS migration; activation pending backend project).
+- ✅ Contribution workspace (propose → export/import; reviewed before shipping).
+- ✅ i18n scaffold (EN/FR), PWA icons, local notifications, error boundary.
+
+Open (Phase 4+ backend work):
+- 🟡 Accounts, roles and permissions enforcement (schema drafted; reviewer UI
+  pending).
+- 🟡 Review queues, specialist verification, audit logs, content packs (the
+  `contributions.status` workflow exists in `supabase/migrations/0001_init.sql`;
+  reviewer UI pending).
+- 🟡 Cross-device sync for the optional account — client code and RLS migration
+  are ready (`src/lib/sync.ts`, `supabase/migrations/0001_init.sql`) but
+  **inactive by owner decision (Dec 2026): skip for now**. The org's Supabase
+  free-tier limit (2 projects) is also reached. Revisit when wanted; until then
+  the app is 100% local.
+- 🟡 Community discussion & moderation.
+- 🟡 Formal accessibility & mobile usability audit (code-level pass done).
+- 🟡 Name decision — see the name-collision survey above; both provisional names
+  carry app-store risk. Professional search + owner selection required before
+  public launch.
