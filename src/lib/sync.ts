@@ -2,8 +2,10 @@
 // a network service, and it exists purely so a user can reach their data from
 // another device. Everything else stays local-first.
 //
-// Activation rule: sync is compiled in but INERT unless the deployer sets
-// VITE_SUPABASE_URL and VITE_SUPABASE_PUBLISHABLE_KEY. Without them the app
+// Activation rule: sync is compiled in but INERT unless the deployer sets a
+// Supabase URL + publishable key — either VITE_SUPABASE_URL /
+// VITE_SUPABASE_PUBLISHABLE_KEY (Vite convention) or the NEXT_PUBLIC_SUPABASE_*
+// pair injected by the Vercel Supabase integration. Without either pair the app
 // behaves exactly as before — no account, no requests, no keys required.
 //
 // Flow:  email + 6-digit code → session (stored by supabase-js) →
@@ -12,8 +14,13 @@
 import { createClient, type SupabaseClient } from '@supabase/supabase-js';
 import type { WellMeDump } from '../db/database';
 
-const URL_KEY = 'VITE_SUPABASE_URL';
-const KEY_KEY = 'VITE_SUPABASE_PUBLISHABLE_KEY';
+// Preferred names (Vite convention) and the names the Vercel Supabase
+// integration injects (Next.js convention). Either pair activates sync.
+const URL_KEYS = ['VITE_SUPABASE_URL', 'NEXT_PUBLIC_SUPABASE_URL'] as const;
+const KEY_KEYS = [
+  'VITE_SUPABASE_PUBLISHABLE_KEY',
+  'NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY',
+] as const;
 
 type Env = Record<string, string | undefined>;
 
@@ -21,18 +28,27 @@ function env(): Env {
   return (import.meta as unknown as { env: Env }).env ?? {};
 }
 
+function first(e: Env, keys: readonly string[]): string | undefined {
+  for (const k of keys) {
+    if (e[k]) return e[k];
+  }
+  return undefined;
+}
+
 /** True only when the deployer has configured a sync backend. */
 export function syncEnabled(e: Env = env()): boolean {
-  return Boolean(e[URL_KEY] && e[KEY_KEY]);
+  return Boolean(first(e, URL_KEYS) && first(e, KEY_KEYS));
 }
 
 let client: SupabaseClient | null = null;
 
 export function getClient(): SupabaseClient | null {
-  if (!syncEnabled()) return null;
+  const e = env();
+  const url = first(e, URL_KEYS);
+  const key = first(e, KEY_KEYS);
+  if (!url || !key) return null;
   if (!client) {
-    const e = env();
-    client = createClient(e[URL_KEY]!, e[KEY_KEY]!);
+    client = createClient(url, key);
   }
   return client;
 }
