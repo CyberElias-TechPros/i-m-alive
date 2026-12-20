@@ -6,7 +6,8 @@
   "description": "I'm Alive — a free, open, nature-based holistic wellness commons (local-first PWA, AGPL-3.0-or-later).",
   "scripts": {
     "dev": "vite",
-    "build": "vite build",
+    "build": "node scripts/apply-migration.mjs && vite build",
+    "migrate": "node scripts/apply-migration.mjs",
     "preview": "vite preview",
     "typecheck": "tsc --noEmit",
     "test": "vitest run",
@@ -36,6 +37,7 @@
     "@vitejs/plugin-react": "^4.3.2",
     "fake-indexeddb": "^6.0.0",
     "jsdom": "^25.0.1",
+    "pg": "^8.23.1",
     "typescript": "^5.6.2",
     "vite": "^5.4.8",
     "vite-plugin-pwa": "^0.20.5",
