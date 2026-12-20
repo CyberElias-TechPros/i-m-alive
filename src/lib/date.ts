@@ -25,14 +25,16 @@ export function prettyDate(key: string): string {
   return format(dt, 'EEE, MMM d');
 }
 
-export function greeting(lang: 'en' | 'fr' = 'en'): string {
+export function greeting(lang: 'en' | 'fr' | 'de' | 'es' = 'en'): string {
   const h = new Date().getHours();
-  if (lang === 'fr') {
-    if (h < 12) return 'Bonjour';
-    if (h < 18) return 'Bon après-midi';
-    return 'Bonsoir';
-  }
-  if (h < 12) return 'Good morning';
-  if (h < 18) return 'Good afternoon';
-  return 'Good evening';
+  const bands: Record<string, [string, string, string]> = {
+    en: ['Good morning', 'Good afternoon', 'Good evening'],
+    fr: ['Bonjour', 'Bon après-midi', 'Bonsoir'],
+    de: ['Guten Morgen', 'Guten Tag', 'Guten Abend'],
+    es: ['Buenos días', 'Buenas tardes', 'Buenas noches'],
+  };
+  const [morning, afternoon, evening] = bands[lang] ?? bands.en;
+  if (h < 12) return morning;
+  if (h < 18) return afternoon;
+  return evening;
 }

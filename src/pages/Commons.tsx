@@ -30,6 +30,7 @@ import { useLiveQuery } from 'dexie-react-hooks';
 import { PageHeader } from '../components/PageHeader';
 import { db, type Contribution } from '../db/database';
 import { toContributionsJSON, parseContributionsJSON } from '../lib/contribio';
+import { toContentPack, parseContentPack, mergePackItems } from '../lib/pack';
 import { useLanguage, translate } from '../i18n';
 import { useAuth } from '../lib/useAuth';
 import { syncEnabled } from '../lib/sync';
@@ -251,6 +252,55 @@ export default function Commons() {
 
   const sharesFor = (c: Contribution) =>
     c.remoteId ? sharesOut.filter((s) => s.contribution_id === c.remoteId) : [];
+
+  function exportPack() {
+    if (approved.length === 0) return;
+    const text = toContentPack(
+      'i-m-alive approved',
+      approved.map((c) => ({
+        type: c.type,
+        title: c.title,
+        body: c.body,
+        source: c.source ?? undefined,
+        url: c.url ?? undefined,
+        license: c.license ?? undefined,
+      })),
+    );
+    const blob = new Blob([text], { type: 'application/json' });
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = `im-alive-pack-${new Date().toISOString().slice(0, 10)}.json`;
+    a.click();
+    URL.revokeObjectURL(a.href);
+    setNotice({ severity: 'info', text: 'Content pack exported.' });
+  }
+
+  function importPack(file: File) {
+    void (async () => {
+      try {
+        const text = await file.text();
+        const { pack, items } = parseContentPack(text);
+        const existing = await db.library.toArray();
+        const { added, duplicates } = mergePackItems(existing, items);
+        if (added.length > 0) {
+          await db.library.bulkAdd(
+            added.map((i) => ({ ...i, packName: pack.name, addedAt: Date.now() })),
+          );
+        }
+        setNotice({
+          severity: 'success',
+          text:
+            `Imported ${added.length} new item(s) from “${pack.name}”` +
+            (duplicates > 0 ? ` (${duplicates} already in your library).` : '.'),
+        });
+      } catch (e) {
+        setNotice({
+          severity: 'error',
+          text: e instanceof Error ? e.message : 'Could not import that pack.',
+        });
+      }
+    })();
+  }
 
   return (
     <Box>
@@ -477,6 +527,23 @@ export default function Commons() {
           </Typography>
           <Card variant="outlined" sx={{ mb: 2 }}>
             <CardContent>
+              <Stack
+                direction="row"
+                alignItems="center"
+                justifyContent="space-between"
+                sx={{ mb: 1 }}
+              >
+                <Typography fontWeight={700}>Approved content</Typography>
+                <Button
+                  size="small"
+                  variant="outlined"
+                  startIcon={<DownloadRoundedIcon />}
+                  disabled={approved.length === 0}
+                  onClick={exportPack}
+                >
+                  Export pack
+                </Button>
+              </Stack>
               {approved.length === 0 ? (
                 <Typography variant="body2" color="text.secondary">
                   Nothing approved yet. Contributions appear here once a reviewer
@@ -606,6 +673,39 @@ export default function Commons() {
           )}
         </>
       )}
+
+      <Typography variant="subtitle1" fontWeight={700} sx={{ mb: 1 }}>
+        Content packs
+      </Typography>
+      <Card variant="outlined" sx={{ mb: 2 }}>
+        <CardContent>
+          <Stack direction="row" spacing={1.5} alignItems="flex-start">
+            <UploadRoundedIcon color="primary" sx={{ fontSize: 28, mt: 0.5 }} />
+            <Box>
+              <Typography fontWeight={700}>Import a content pack</Typography>
+              <Typography variant="body2" color="text.secondary" sx={{ mb: 1 }}>
+                Packs are versioned JSON files (exported from the approved
+                content above, or shared by contributors). Importing merges
+                new items into your local library on the Learn & Discover page —
+                duplicates are skipped, nothing is ever deleted.
+              </Typography>
+              <Button size="small" variant="outlined" component="label" startIcon={<UploadRoundedIcon />}>
+                Choose pack file
+                <input
+                  type="file"
+                  accept="application/json"
+                  hidden
+                  onChange={(e) => {
+                    const f = e.target.files?.[0];
+                    if (f) importPack(f);
+                    e.target.value = '';
+                  }}
+                />
+              </Button>
+            </Box>
+          </Stack>
+        </CardContent>
+      </Card>
 
       <Divider sx={{ my: 1 }} />
 
