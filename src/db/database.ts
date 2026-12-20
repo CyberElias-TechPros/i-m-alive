@@ -101,6 +101,8 @@ export interface Contribution {
   url?: string;
   license?: string;
   status: 'pending' | 'exported';
+  /** Remote id once the author explicitly submitted it to the online commons. */
+  remoteId?: string;
   createdAt: number;
 }
 

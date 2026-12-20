@@ -14,6 +14,7 @@ import BookRoundedIcon from '@mui/icons-material/BookRounded';
 import SelfImprovementRoundedIcon from '@mui/icons-material/SelfImprovementRounded';
 import InsightsRoundedIcon from '@mui/icons-material/InsightsRounded';
 import SettingsRoundedIcon from '@mui/icons-material/SettingsRounded';
+import GavelRoundedIcon from '@mui/icons-material/GavelRounded';
 
 export interface NavItem {
   path: string;
@@ -22,6 +23,8 @@ export interface NavItem {
   icon: ReactNode;
   primary: boolean;
   description: string;
+  /** Hidden from the menu unless the signed-in role satisfies it. */
+  minRole?: 'reviewer';
 }
 
 // I'm Alive — the 10 interconnected wellness domains from the replanned vision.
@@ -138,6 +141,15 @@ export const NAV: NavItem[] = [
     icon: <InsightsRoundedIcon />,
     primary: false,
     description: 'See your trends over time (part of My Life)',
+  },
+  {
+    path: '/review',
+    label: 'Review & Moderation',
+    labelKey: 'nav.review',
+    icon: <GavelRoundedIcon />,
+    primary: false,
+    description: 'Review queue, discussion & roles',
+    minRole: 'reviewer',
   },
   {
     path: '/settings',

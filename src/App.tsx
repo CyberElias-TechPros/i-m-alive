@@ -14,6 +14,7 @@ import Commons from './pages/Commons';
 import Learning from './pages/Learning';
 import Programmes from './pages/Programmes';
 import Progress from './pages/Progress';
+import Review from './pages/Review';
 import Settings from './pages/Settings';
 import NotFound from './pages/NotFound';
 
@@ -35,6 +36,7 @@ export default function App() {
         <Route path="/learning" element={<Learning />} />
         <Route path="/programmes" element={<Programmes />} />
         <Route path="/progress" element={<Progress />} />
+        <Route path="/review" element={<Review />} />
         <Route path="/settings" element={<Settings />} />
         <Route path="*" element={<NotFound />} />
       </Route>

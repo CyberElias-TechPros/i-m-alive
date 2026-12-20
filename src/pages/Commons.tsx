@@ -1,4 +1,5 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
+import { useLocation } from 'react-router-dom';
 import {
   Box,
   Card,
@@ -13,15 +14,38 @@ import {
   Select,
   MenuItem,
   Alert,
+  Dialog,
+  DialogActions,
+  DialogContent,
+  DialogTitle,
+  Collapse,
 } from '@mui/material';
 import PublicRoundedIcon from '@mui/icons-material/PublicRounded';
 import UploadRoundedIcon from '@mui/icons-material/UploadRounded';
 import DownloadRoundedIcon from '@mui/icons-material/DownloadRounded';
+import SendRoundedIcon from '@mui/icons-material/SendRounded';
+import ShareRoundedIcon from '@mui/icons-material/ShareRounded';
+import ForumRoundedIcon from '@mui/icons-material/ForumRounded';
 import { useLiveQuery } from 'dexie-react-hooks';
 import { PageHeader } from '../components/PageHeader';
 import { db, type Contribution } from '../db/database';
 import { toContributionsJSON, parseContributionsJSON } from '../lib/contribio';
 import { useLanguage, translate } from '../i18n';
+import { useAuth } from '../lib/useAuth';
+import { syncEnabled } from '../lib/sync';
+import {
+  submitContribution,
+  shareWith,
+  revokeShare,
+  listSharesOut,
+  listSharedWithMe,
+  listApproved,
+  listComments,
+  addComment,
+  type DiscussionPost,
+  type RemoteContribution,
+  type Share,
+} from '../lib/collab';
 
 const DOCS = [
   'GOVERNANCE.md — roles, permissions, contribution workflow',
@@ -39,8 +63,12 @@ const TYPE_LABELS: Record<Contribution['type'], string> = {
   correction: 'Correction',
 };
 
+type Notice = { severity: 'info' | 'success' | 'error'; text: string } | null;
+
 export default function Commons() {
   const [lang] = useLanguage();
+  const location = useLocation();
+  const auth = useAuth(location.pathname);
   const contributions = useLiveQuery(
     () => db.contributions.orderBy('createdAt').reverse().toArray(),
     [],
@@ -52,7 +80,42 @@ export default function Commons() {
   const [body, setBody] = useState('');
   const [source, setSource] = useState('');
   const [url, setUrl] = useState('');
-  const [notice, setNotice] = useState<string | null>(null);
+  const [notice, setNotice] = useState<Notice>(null);
+
+  // Online commons state (only used when sync is configured).
+  const [approved, setApproved] = useState<RemoteContribution[]>([]);
+  const [sharesOut, setSharesOut] = useState<Share[]>([]);
+  const [sharedWithMe, setSharedWithMe] = useState<RemoteContribution[]>([]);
+  const [shareTarget, setShareTarget] = useState<Contribution | null>(null);
+  const [shareEmail, setShareEmail] = useState('');
+  const [shareError, setShareError] = useState<string | null>(null);
+  const [commentsFor, setCommentsFor] = useState<string | null>(null);
+  const [comments, setComments] = useState<DiscussionPost[]>([]);
+  const [commentBody, setCommentBody] = useState('');
+
+  const online = syncEnabled();
+
+  useEffect(() => {
+    if (!online) return;
+    let alive = true;
+    void listApproved()
+      .then((rows) => alive && setApproved(rows))
+      .catch(() => alive && setApproved([]));
+    if (auth.signedIn) {
+      void listSharesOut()
+        .then((rows) => alive && setSharesOut(rows))
+        .catch(() => undefined);
+      void listSharedWithMe()
+        .then((rows) => alive && setSharedWithMe(rows))
+        .catch(() => undefined);
+    } else if (alive) {
+      setSharesOut([]);
+      setSharedWithMe([]);
+    }
+    return () => {
+      alive = false;
+    };
+  }, [online, auth.signedIn, location.pathname]);
 
   async function submit() {
     if (!title.trim() || !body.trim()) return;
@@ -69,7 +132,89 @@ export default function Commons() {
     setBody('');
     setSource('');
     setUrl('');
-    setNotice('Saved locally. Export it to send to the maintainers for review.');
+    setNotice({
+      severity: 'info',
+      text: 'Saved locally. Submit it to the commons below for review, or export the bundle.',
+    });
+  }
+
+  async function submitRemote(c: Contribution) {
+    if (!c.id) return;
+    try {
+      const remoteId = await submitContribution({
+        type: c.type,
+        title: c.title,
+        body: c.body,
+        source: c.source,
+        url: c.url,
+        license: c.license,
+      });
+      await db.contributions.update(c.id, { status: 'exported', remoteId });
+      setNotice({
+        severity: 'success',
+        text: 'Submitted — a reviewer will approve or reject it in the queue.',
+      });
+    } catch (e) {
+      setNotice({
+        severity: 'error',
+        text: e instanceof Error ? e.message : 'Could not submit.',
+      });
+    }
+  }
+
+  async function confirmShare() {
+    if (!shareTarget?.remoteId) return;
+    try {
+      await shareWith(shareTarget.remoteId, shareEmail);
+      const rows = await listSharesOut();
+      setSharesOut(rows);
+      setShareTarget(null);
+      setShareEmail('');
+      setShareError(null);
+      setNotice({ severity: 'success', text: 'Shared. The person can read this entry after signing in with that email.' });
+    } catch (e) {
+      setShareError(e instanceof Error ? e.message : 'Could not share.');
+    }
+  }
+
+  async function doRevoke(shareId: string) {
+    try {
+      await revokeShare(shareId);
+      setSharesOut((prev) => prev.filter((s) => s.id !== shareId));
+    } catch (e) {
+      setNotice({
+        severity: 'error',
+        text: e instanceof Error ? e.message : 'Could not revoke.',
+      });
+    }
+  }
+
+  async function toggleComments(id: string) {
+    if (commentsFor === id) {
+      setCommentsFor(null);
+      return;
+    }
+    setCommentsFor(id);
+    setCommentBody('');
+    try {
+      setComments(await listComments(id));
+    } catch {
+      setComments([]);
+    }
+  }
+
+  async function sendComment() {
+    if (!commentsFor || !commentBody.trim()) return;
+    try {
+      await addComment(commentsFor, commentBody);
+      setCommentBody('');
+      setComments(await listComments(commentsFor));
+    } catch (e) {
+      setNotice({
+        severity: 'error',
+        text: e instanceof Error ? e.message : 'Could not post the comment.',
+      });
+    }
   }
 
   function exportContributions() {
@@ -80,7 +225,7 @@ export default function Commons() {
     a.download = `im-alive-contributions-${new Date().toISOString().slice(0, 10)}.json`;
     a.click();
     URL.revokeObjectURL(a.href);
-    setNotice('Contributions exported as JSON.');
+    setNotice({ severity: 'info', text: 'Contributions exported as JSON.' });
   }
 
   function importContributions(file: File) {
@@ -91,12 +236,21 @@ export default function Commons() {
         await db.contributions.bulkAdd(
           incoming.map(({ id: _id, ...rest }) => rest),
         );
-        setNotice(`Imported ${incoming.length} contribution(s).`);
+        setNotice({
+          severity: 'success',
+          text: `Imported ${incoming.length} contribution(s).`,
+        });
       } catch {
-        setNotice('Could not import that file — it may not be a contributions export.');
+        setNotice({
+          severity: 'error',
+          text: 'Could not import that file — it may not be a contributions export.',
+        });
       }
     })();
   }
+
+  const sharesFor = (c: Contribution) =>
+    c.remoteId ? sharesOut.filter((s) => s.contribution_id === c.remoteId) : [];
 
   return (
     <Box>
@@ -106,8 +260,12 @@ export default function Commons() {
       />
 
       {notice && (
-        <Alert severity="info" sx={{ mb: 2 }} onClose={() => setNotice(null)}>
-          {notice}
+        <Alert
+          severity={notice.severity}
+          sx={{ mb: 2 }}
+          onClose={() => setNotice(null)}
+        >
+          {notice.text}
         </Alert>
       )}
 
@@ -119,8 +277,9 @@ export default function Commons() {
               <Typography fontWeight={700}>An open wellness commons</Typography>
               <Typography variant="body2" color="text.secondary" sx={{ mt: 0.5 }}>
                 I'm Alive is built so people can learn from, use, improve and contribute
-                to it. Personal wellness stays private and local-first; the contribution
-                workspace below works entirely on this device — no account, no server.
+                to it. Personal wellness stays private and local-first; contributions
+                are written on this device first, then — only if you choose — submitted
+                online for review before they ship.
               </Typography>
             </Box>
           </Stack>
@@ -134,8 +293,8 @@ export default function Commons() {
         <CardContent>
           <Typography variant="body2" color="text.secondary" sx={{ mb: 1.5 }}>
             Propose a learning item, a nature activity, or a correction. Everything
-            is saved locally first; export the bundle to share it with maintainers,
-            who review it before it ships in a content pack (see GOVERNANCE.md).
+            is saved locally first; submit it online for review (sign-in required)
+            or export the bundle to share it with maintainers (see GOVERNANCE.md).
           </Typography>
           <Stack spacing={1.5}>
             <FormControl size="small">
@@ -243,13 +402,13 @@ export default function Commons() {
                   key={c.id}
                   sx={{ border: '1px solid', borderColor: 'divider', borderRadius: 2, p: 1.5 }}
                 >
-                  <Stack direction="row" spacing={1} alignItems="center" sx={{ mb: 0.5 }}>
+                  <Stack direction="row" spacing={1} alignItems="center" sx={{ mb: 0.5 }} flexWrap="wrap" useFlexGap>
                     <Chip size="small" label={TYPE_LABELS[c.type]} />
                     <Chip
                       size="small"
                       variant="outlined"
-                      color={c.status === 'exported' ? 'success' : 'default'}
-                      label={c.status === 'exported' ? 'Exported' : 'Pending review'}
+                      color={c.remoteId ? 'info' : c.status === 'exported' ? 'success' : 'default'}
+                      label={c.remoteId ? 'Submitted' : c.status === 'exported' ? 'Exported' : 'Pending review'}
                     />
                   </Stack>
                   <Typography fontWeight={600} variant="body2">
@@ -264,12 +423,189 @@ export default function Commons() {
                       {c.url ? ` — ${c.url}` : ''}
                     </Typography>
                   )}
+                  <Stack direction="row" spacing={1} sx={{ mt: 1 }} flexWrap="wrap" useFlexGap>
+                    {auth.signedIn && !c.remoteId && (
+                      <Button
+                        size="small"
+                        variant="outlined"
+                        startIcon={<SendRoundedIcon />}
+                        onClick={() => submitRemote(c)}
+                      >
+                        Submit to the commons
+                      </Button>
+                    )}
+                    {c.remoteId && auth.signedIn && (
+                      <Button
+                        size="small"
+                        variant="outlined"
+                        startIcon={<ShareRoundedIcon />}
+                        onClick={() => {
+                          setShareTarget(c);
+                          setShareEmail('');
+                          setShareError(null);
+                        }}
+                      >
+                        Share…
+                      </Button>
+                    )}
+                  </Stack>
+                  {sharesFor(c).length > 0 && (
+                    <Stack spacing={0.5} sx={{ mt: 1 }}>
+                      {sharesFor(c).map((s) => (
+                        <Stack key={s.id} direction="row" spacing={1} alignItems="center">
+                          <Typography variant="caption" color="text.secondary" sx={{ flexGrow: 1 }}>
+                            Shared with {s.grantee_email}
+                          </Typography>
+                          <Button size="small" color="error" onClick={() => doRevoke(s.id)}>
+                            Revoke
+                          </Button>
+                        </Stack>
+                      ))}
+                    </Stack>
+                  )}
                 </Box>
               ))}
             </Stack>
           )}
         </CardContent>
       </Card>
+
+      {online && (
+        <>
+          <Typography variant="subtitle1" fontWeight={700} sx={{ mb: 1 }}>
+            Online commons — approved content
+          </Typography>
+          <Card variant="outlined" sx={{ mb: 2 }}>
+            <CardContent>
+              {approved.length === 0 ? (
+                <Typography variant="body2" color="text.secondary">
+                  Nothing approved yet. Contributions appear here once a reviewer
+                  approves them.
+                </Typography>
+              ) : (
+                <Stack spacing={1.5}>
+                  {approved.map((c) => (
+                    <Box
+                      key={c.id}
+                      sx={{ border: '1px solid', borderColor: 'divider', borderRadius: 2, p: 1.5 }}
+                    >
+                      <Stack direction="row" spacing={1} sx={{ mb: 0.5 }} flexWrap="wrap" useFlexGap>
+                        <Chip size="small" label={TYPE_LABELS[c.type] ?? c.type} />
+                        <Chip size="small" color="success" label="approved" />
+                        <Chip size="small" variant="outlined" label={`v${c.version}`} />
+                      </Stack>
+                      <Typography fontWeight={600} variant="body2">
+                        {c.title}
+                      </Typography>
+                      <Typography variant="body2" color="text.secondary">
+                        {c.body}
+                      </Typography>
+                      {c.source && (
+                        <Typography variant="caption" color="text.secondary">
+                          Source: {c.source}
+                          {c.url ? ` — ${c.url}` : ''}
+                        </Typography>
+                      )}
+                      <Button
+                        size="small"
+                        startIcon={<ForumRoundedIcon />}
+                        sx={{ mt: 0.5 }}
+                        onClick={() => toggleComments(c.id)}
+                        aria-expanded={commentsFor === c.id}
+                      >
+                        {commentsFor === c.id ? 'Hide discussion' : 'Discussion'}
+                      </Button>
+                      <Collapse in={commentsFor === c.id}>
+                        <Stack spacing={1} sx={{ mt: 1 }}>
+                          {comments.map((cm) => (
+                            <Box
+                              key={cm.id}
+                              sx={{
+                                bgcolor: 'action.hover',
+                                borderRadius: 2,
+                                p: 1,
+                                opacity: cm.status === 'hidden' ? 0.5 : 1,
+                              }}
+                            >
+                              <Typography variant="caption" color="text.secondary">
+                                {new Date(cm.created_at).toLocaleString()}
+                                {cm.status === 'hidden' ? ' · hidden by a moderator' : ''}
+                              </Typography>
+                              <Typography variant="body2">{cm.body}</Typography>
+                            </Box>
+                          ))}
+                          {comments.length === 0 && (
+                            <Typography variant="body2" color="text.secondary">
+                              No comments yet.
+                            </Typography>
+                          )}
+                          {auth.signedIn ? (
+                            <Stack direction="row" spacing={1}>
+                              <TextField
+                                size="small"
+                                placeholder="Add a comment…"
+                                value={commentBody}
+                                onChange={(e) => setCommentBody(e.target.value)}
+                                sx={{ flexGrow: 1 }}
+                              />
+                              <Button
+                                variant="contained"
+                                disabled={!commentBody.trim()}
+                                onClick={sendComment}
+                              >
+                                Post
+                              </Button>
+                            </Stack>
+                          ) : (
+                            <Typography variant="caption" color="text.secondary">
+                              Sign in to join the discussion.
+                            </Typography>
+                          )}
+                        </Stack>
+                      </Collapse>
+                    </Box>
+                  ))}
+                </Stack>
+              )}
+            </CardContent>
+          </Card>
+
+          {auth.signedIn && (
+            <>
+              <Typography variant="subtitle1" fontWeight={700} sx={{ mb: 1 }}>
+                Shared with me
+              </Typography>
+              <Card variant="outlined" sx={{ mb: 2 }}>
+                <CardContent>
+                  {sharedWithMe.length === 0 ? (
+                    <Typography variant="body2" color="text.secondary">
+                      Nobody has shared an entry with your email yet. Sharing is
+                      per-entry and revocable — see your contributions above.
+                    </Typography>
+                  ) : (
+                    <Stack spacing={1}>
+                      {sharedWithMe.map((c) => (
+                        <Box
+                          key={c.id}
+                          sx={{ border: '1px solid', borderColor: 'divider', borderRadius: 2, p: 1.5 }}
+                        >
+                          <Chip size="small" label={TYPE_LABELS[c.type] ?? c.type} sx={{ mb: 0.5 }} />
+                          <Typography fontWeight={600} variant="body2">
+                            {c.title}
+                          </Typography>
+                          <Typography variant="body2" color="text.secondary">
+                            {c.body}
+                          </Typography>
+                        </Box>
+                      ))}
+                    </Stack>
+                  )}
+                </CardContent>
+              </Card>
+            </>
+          )}
+        </>
+      )}
 
       <Divider sx={{ my: 1 }} />
 
@@ -287,13 +623,46 @@ export default function Commons() {
       <Card variant="outlined" sx={{ mt: 2 }}>
         <CardContent>
           <Typography variant="caption" color="text.secondary">
-            Status: the local-first app, offline content library and contribution
-            workspace are live now. Review queues, accounts and content packs are
-            built in Phase 4; until then, shipped content is curated and sourced from
-            open-access, nature-based references credited in ATTRIBUTIONS.md.
+            Status: local-first app, offline library, contribution workspace and
+            the online review queue are live. Reviewers approve or reject
+            submissions (every decision is audited), discussion is moderated,
+            and approved content ships in versioned content packs. Shipped
+            content stays curated and sourced from open-access, nature-based
+            references credited in ATTRIBUTION.md.
           </Typography>
         </CardContent>
       </Card>
+
+      <Dialog open={!!shareTarget} onClose={() => setShareTarget(null)}>
+        <DialogTitle>Share this entry</DialogTitle>
+        <DialogContent>
+          <Typography variant="body2" color="text.secondary" sx={{ mb: 1.5 }}>
+            Grant ONE person read access to “{shareTarget?.title}”. They see it
+            after signing in with that exact email. You can revoke access at any
+            time. Nothing else on your account is shared.
+          </Typography>
+          <TextField
+            autoFocus
+            fullWidth
+            size="small"
+            label="Their email"
+            type="email"
+            value={shareEmail}
+            onChange={(e) => setShareEmail(e.target.value)}
+          />
+          {shareError && (
+            <Alert severity="error" sx={{ mt: 1 }} onClose={() => setShareError(null)}>
+              {shareError}
+            </Alert>
+          )}
+        </DialogContent>
+        <DialogActions>
+          <Button onClick={() => setShareTarget(null)}>Cancel</Button>
+          <Button variant="contained" disabled={!shareEmail.trim()} onClick={confirmShare}>
+            Share
+          </Button>
+        </DialogActions>
+      </Dialog>
     </Box>
   );
 }

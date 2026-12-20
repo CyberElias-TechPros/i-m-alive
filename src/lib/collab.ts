@@ -422,6 +422,29 @@ export async function listComments(
   return (data ?? []) as DiscussionPost[];
 }
 
+/** All comments, with their contribution title (reviewer moderation view). */
+export interface ModeratedComment extends DiscussionPost {
+  contributionTitle?: string;
+}
+
+export async function listAllComments(): Promise<ModeratedComment[]> {
+  const supabase = requireClient();
+  await requireUser();
+  const { data, error } = await supabase
+    .from('discussion_posts')
+    .select('*, contribution:contributions(title)')
+    .order('created_at', { ascending: false })
+    .limit(200);
+  if (error) throw new Error(error.message);
+  const rows = (data ?? []) as unknown as Array<
+    DiscussionPost & { contribution: { title: string } | null }
+  >;
+  return rows.map((r) => ({
+    ...r,
+    contributionTitle: r.contribution?.title ?? undefined,
+  }));
+}
+
 /** Hide (moderator) or unhide a comment. */
 export async function setCommentStatus(
   id: string,
