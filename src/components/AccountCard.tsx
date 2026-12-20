@@ -29,6 +29,7 @@ import {
   pushDump,
   pullDump,
 } from '../lib/sync';
+import { ensureProfile } from '../lib/collab';
 import { exportData, importData } from '../db/database';
 
 /**
@@ -169,6 +170,14 @@ function SyncPanel() {
     if (id) {
       setStage('in');
       setSessionEmail(await currentEmail());
+      // Make sure the collaboration profile row exists (first account to ever
+      // sign in becomes the admin — see supabase/migrations/0002).
+      try {
+        const local = await getAccount();
+        await ensureProfile(local?.displayName);
+      } catch {
+        /* collaboration profile is optional; sign-in still works */
+      }
     }
   }
   void boot();
@@ -194,6 +203,12 @@ function SyncPanel() {
       await verifyOtp(email, code);
       setStage('in');
       setSessionEmail(await currentEmail());
+      try {
+        const local = await getAccount();
+        await ensureProfile(local?.displayName);
+      } catch {
+        /* collaboration profile is optional; sign-in still works */
+      }
       setNotice('Signed in. Your data stays on this device until you back it up.');
     } catch (e) {
       setError(e instanceof Error ? e.message : 'Invalid code.');
