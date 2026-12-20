@@ -3,10 +3,15 @@ import { defineConfig } from 'vitest/config';
 import react from '@vitejs/plugin-react';
 import { VitePWA } from 'vite-plugin-pwa';
 
-// WellMe 1.0 build config.
+// I'm Alive build config.
 // Local-first PWA: offline-capable via service worker, deployed as static assets
-// (Cloudflare Pages / Vercel / any static host). No backend required.
+// (Cloudflare Pages / Vercel / any static host). No backend required for the
+// core app — sync activates only when Supabase env vars are present.
 export default defineConfig({
+  // The Vercel Supabase integration injects NEXT_PUBLIC_SUPABASE_* vars; the
+  // app reads VITE_SUPABASE_* first and falls back to those. Either pair
+  // activates the opt-in sync; with neither set the app stays fully local.
+  envPrefix: ['VITE_', 'NEXT_PUBLIC_'],
   plugins: [
     react(),
     VitePWA({
