@@ -55,10 +55,12 @@ These rules govern every phase and override older planning notes:
 ## Phase 4 — Open knowledge commons
 - ✅ Contribution workspace (local propose → export/import JSON, reviewed before
   shipping — see Commons).
-- ✅ Optional cross-device sync client (email OTP sign-in, push/pull of the
-  Settings-export dump; inert without deployer keys) + SQL migration with RLS
-  (`supabase/migrations/0001_init.sql`). Activation pending a Supabase project —
-  the org's free-tier limit (2 projects) is reached.
+- ✅ Optional cross-device sync is **LIVE** (opt-in): email OTP sign-in,
+  push/pull of the Settings-export dump, RLS schema
+  (`supabase/migrations/0001_init.sql`) applied automatically at build time by
+  `scripts/apply-migration.mjs` using the Vercel Supabase integration's
+  connection string (build log: `[migrate] applied ... OK`). The app stays 100%
+  local unless a user signs in and taps Back up.
 - 🟡 Content review queues; specialist verification (schema ready in the
   migration — `contributions.status` workflow; reviewer UI pending).
 - 🟡 Public knowledge library & content packs (bundled datasets live; community
@@ -111,9 +113,9 @@ These rules govern every phase and override older planning notes:
 - ✅ Vercel deployment config (`vercel.json`) — static build, SPA rewrites.
   **Deploy pending:** the Vercel GitHub connection must include
   CyberElias-TechPros/i-m-alive (owner to fix, then say "deploy it").
-- 🟡 Backend collaboration: sync client + RLS migration built but **inactive by
-  owner decision (Dec 2026) — skip for now**; roles/reviewer UI/content packs
-  remain Phase 4 work.
+- ✅ Cross-device sync live (opt-in) — schema applied on deploy; see Phase 4.
+- 🟡 Backend collaboration remainder: roles/reviewer UI/content packs remain
+  Phase 4 work.
 - 🟡 Formal accessibility & mobile usability audit (automated/code-level pass
   done: labels, focus management, reduced motion, lang sync; device testing
   still pending).
