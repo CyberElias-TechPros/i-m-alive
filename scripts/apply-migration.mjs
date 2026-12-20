@@ -38,8 +38,15 @@ async function main() {
     'utf8',
   );
 
+  // Strip sslmode from the URL: modern pg treats sslmode=require as
+  // verify-full, which fails against the Supabase DB cert chain
+  // ("self-signed certificate in certificate chain"). We pass our own ssl
+  // config instead — TLS encryption on, certificate verification off.
+  const parsed = new URL(conn);
+  parsed.searchParams.delete('sslmode');
+
   const client = new pg.Client({
-    connectionString: conn,
+    connectionString: parsed.toString(),
     ssl: { rejectUnauthorized: false },
     connectionTimeoutMillis: 15_000,
   });
