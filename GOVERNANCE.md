@@ -175,11 +175,12 @@ Open (Phase 4+ backend work):
 - 🟡 Review queues, specialist verification, audit logs, content packs (the
   `contributions.status` workflow exists in `supabase/migrations/0001_init.sql`;
   reviewer UI pending).
-- 🟡 Cross-device sync for the optional account — client code and RLS migration
-  are ready (`src/lib/sync.ts`, `supabase/migrations/0001_init.sql`) but
-  **inactive by owner decision (Dec 2026): skip for now**. The org's Supabase
-  free-tier limit (2 projects) is also reached. Revisit when wanted; until then
-  the app is 100% local.
+- ✅ Cross-device sync for the optional account — **live and opt-in**: email OTP
+  sign-in, backup/restore of the Settings-export dump, RLS schema applied
+  automatically on every deploy (`scripts/apply-migration.mjs`, build log
+  `[migrate] applied ... OK`) against the integration-provisioned Supabase
+  project. The app remains 100% local unless the user signs in and taps
+  Back up; credentials stay integration-managed (never stored in the repo).
 - 🟡 Community discussion & moderation.
 - 🟡 Formal accessibility & mobile usability audit (code-level pass done).
 - 🟡 Name decision — see the name-collision survey above; both provisional names
