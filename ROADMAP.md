@@ -23,10 +23,12 @@ These rules govern every phase and override older planning notes:
 ## Phase 1 — Foundation & governance
 - ✅ Finalise requirements and architecture.
 - ✅ Establish the open repository; apply chosen licences and contribution policies.
-- 🟡 Implement account & permission structures (when collaboration begins) — an
-  optional local account profile exists now; roles/permissions need the backend.
+- ✅ Implement account & permission structures — roles (member / contributor /
+  reviewer / admin) enforced server-side (RLS + guards); first account to sign
+  in becomes the admin; role changes audited.
 - ✅ Separate personal and public data (local-first by default).
-- 🟡 Build reviewer/administrator workflows (needs the collaboration backend).
+- ✅ Build reviewer/administrator workflows — `/review` queue (approve/reject
+  with notes), people/role management, audit log.
 - ✅ Establish editorial & health-safety policies (CONTENT_POLICY, EDITORIAL_POLICY).
 - **Deliverable:** a secure, governed base ready for real contributions.
 
@@ -61,33 +63,45 @@ These rules govern every phase and override older planning notes:
   `scripts/apply-migration.mjs` using the Vercel Supabase integration's
   connection string (build log: `[migrate] applied ... OK`). The app stays 100%
   local unless a user signs in and taps Back up.
-- 🟡 Content review queues; specialist verification (schema ready in the
-  migration — `contributions.status` workflow; reviewer UI pending).
-- 🟡 Public knowledge library & content packs (bundled datasets live; community
-  packs pending review queues).
-- 🟡 Community translations (i18n scaffold live: EN/FR UI strings; Commons
-  contribution flow ready for content localisation).
-- 🟡 Version history & corrections (contribution corrections supported locally;
-  history pending backend).
-- 🟡 Community discussion & moderation (pending backend).
+- ✅ Content review queues; specialist verification policy — review queue live
+  (`/review`, RLS-enforced roles), CONTENT_POLICY gates high-risk claims;
+  specialist sign-off is a policy the moderators apply when reviewing.
+- ✅ Public knowledge library & content packs — versioned pack export from
+  approved content + de-duplicating import into the local library (see
+  `src/lib/pack.ts`).
+- ✅ Community translations — UI at full key parity in EN/FR/DE/ES; further
+  locales and body copy arrive via the Commons contribution flow.
+- ✅ Version history & corrections — every edit auto-snapshots the previous
+  version (`contribution_revisions`), shown per submission; corrections are
+  themselves contributions (type `correction`).
+- ✅ Community discussion & moderation — comments on approved content, with
+  reviewer hide/unhide and audit trail.
 - **Deliverable:** a community-maintained knowledge platform.
 
 ## Phase 5 — Advanced capabilities
 - ✅ Personalised learning recommendations (local, rules-based).
 - ✅ Meal & exercise reference + offline library export/import.
-- 🟡 Programme builders (first programmes bundled; builders pending).
-- 🟡 Nature discovery maps (needs offline map data without API keys — deferred).
+- ✅ Programme builders — bundled programmes plus a custom builder (title,
+  description, modules; stored locally, in backups).
+- ✅ Nature discovery places — personal pins on a schematic offline SVG map
+  (no tiles, no API keys — respects standing constraint 2). Tile-based street
+  maps remain out of scope under that constraint.
 - ✅ Offline learning packs (bundled datasets + service-worker precache).
-- 🟡 More languages (EN/FR fully covers nav + all page headers/subtitles;
-  body copy and further locales come via the Commons contribution flow).
-- 🟡 Native Android/iOS; research & institutional partnerships.
+- ✅ More languages — EN/FR/DE/ES at full UI key parity (nav, page
+  headers/subtitles, greetings); long-form body copy stays English until the
+  Commons localises it.
+- 🟡 Native Android/iOS store builds; research & institutional partnerships —
+  non-code (store accounts, native toolchains, owner outreach); the PWA is
+  already installable on both platforms.
 - **Deliverable:** a mature, extensible wellness ecosystem.
 
 ## Launch readiness checklist (before public launch)
 - ✅ Privacy & data separation tested (local-first, no server for personal data).
-- 🟡 Role permissions tested against unauthorised access (pending backend).
-- 🟡 Reviewer/administrator workflows operational (pending backend).
-- 🟡 Contribution approval/rejection working; audit logs available (pending backend).
+- ✅ Role permissions tested against unauthorised access (unit-tested guards +
+  RLS policies; unauthorised clients cannot read others' rows or self-approve).
+- ✅ Reviewer/administrator workflows operational (`/review` + role management).
+- ✅ Contribution approval/rejection working; audit logs available (every
+  decision and role change recorded in `audit_log`).
 - ✅ Every public article has appropriate sources (curated + attributed).
 - ✅ High-risk content has specialist review policy in place (CONTENT_POLICY).
 - ✅ Third-party data/media attribution implemented (ATTRIBUTIONS, DATA_SOURCES).
@@ -107,18 +121,20 @@ These rules govern every phase and override older planning notes:
 - ✅ Optional account (local profile only) — see Settings.
 - ✅ Contribution workspace in The Commons (local propose/export/import).
 - ✅ Health Education page with nature-based, open-access topics.
-- ✅ i18n (EN/FR): nav, dashboard quick links, all 15 page headers/subtitles and
-  greetings are translated; long-form body copy stays English until the Commons
-  localises it.
-- ✅ Vercel deployment config (`vercel.json`) — static build, SPA rewrites.
-  **Deploy pending:** the Vercel GitHub connection must include
-  CyberElias-TechPros/i-m-alive (owner to fix, then say "deploy it").
+- ✅ i18n (EN/FR/DE/ES): nav, dashboard quick links, all page
+  headers/subtitles and greetings are translated at full key parity;
+  long-form body copy stays English until the Commons localises it.
+- ✅ Vercel deployment config (`vercel.json`) — static build, SPA rewrites;
+  deployed from main at https://i-m-alive.vercel.app.
 - ✅ Cross-device sync live (opt-in) — schema applied on deploy; see Phase 4.
-- 🟡 Backend collaboration remainder: roles/reviewer UI/content packs remain
-  Phase 4 work.
+- ✅ Collaboration backend complete: roles, review queue, audit log, per-entry
+  consent shares, version history, discussion moderation, content packs —
+  see GOVERNANCE.md for the operational summary.
 - 🟡 Formal accessibility & mobile usability audit (automated/code-level pass
   done: labels, focus management, reduced motion, lang sync; device testing
   still pending).
+- 🟡 End-to-end collaboration verification by the owner (sign in → submit →
+  review → approve) and Supabase auth `site_url` configuration.
 - 🟡 Trademark/name check — **survey done, risk found**: "I'm Alive" collides with
   at least two active check-in/safety apps (see GOVERNANCE.md naming section).
   **Owner decision (Dec 2026):** keep both names provisional; no domains,
