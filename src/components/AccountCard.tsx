@@ -29,7 +29,7 @@ import {
   pushDump,
   pullDump,
 } from '../lib/sync';
-import { ensureProfile } from '../lib/collab';
+import { ensureProfile, fetchRole, type Role } from '../lib/collab';
 import { exportData, importData } from '../db/database';
 
 /**
@@ -160,6 +160,7 @@ function SyncPanel() {
   const [code, setCode] = useState('');
   const [stage, setStage] = useState<'email' | 'code' | 'in'>('email');
   const [sessionEmail, setSessionEmail] = useState<string | null>(null);
+  const [role, setRole] = useState<Role | null>(null);
   const [notice, setNotice] = useState<string | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
@@ -175,6 +176,7 @@ function SyncPanel() {
       try {
         const local = await getAccount();
         await ensureProfile(local?.displayName);
+        setRole(await fetchRole());
       } catch {
         /* collaboration profile is optional; sign-in still works */
       }
@@ -206,6 +208,7 @@ function SyncPanel() {
       try {
         const local = await getAccount();
         await ensureProfile(local?.displayName);
+        setRole(await fetchRole());
       } catch {
         /* collaboration profile is optional; sign-in still works */
       }
@@ -257,6 +260,7 @@ function SyncPanel() {
     await signOut();
     setStage('email');
     setSessionEmail(null);
+    setRole(null);
     setCode('');
     setNotice('Signed out. Everything still works locally.');
   }
@@ -328,6 +332,12 @@ function SyncPanel() {
         <Stack spacing={1.5}>
           <Typography variant="body2">
             Signed in as <strong>{sessionEmail}</strong>
+            {role && (
+              <>
+                {' '}
+                · role: <strong>{role}</strong>
+              </>
+            )}
           </Typography>
           <Stack direction="row" spacing={1} flexWrap="wrap" useFlexGap>
             <Button variant="contained" disabled={busy} onClick={backUp}>

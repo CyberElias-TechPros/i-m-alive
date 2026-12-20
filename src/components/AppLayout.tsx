@@ -26,6 +26,8 @@ import { currentStreak, habitDoneDates } from '../lib/stats';
 import { lastNDays } from '../lib/date';
 import { seedLibraryIfEmpty } from '../db/database';
 import { useLanguage, translate } from '../i18n';
+import { useAuth } from '../lib/useAuth';
+import { canReview } from '../lib/collab';
 
 function HideOnScroll({ children }: { children: React.ReactElement }) {
   const trigger = useScrollTrigger();
@@ -70,6 +72,11 @@ export function AppLayout() {
   const active = NAV.find((n) =>
     n.path === '/' ? location.pathname === '/' : location.pathname.startsWith(n.path),
   );
+
+  // Review & Moderation only appears for signed-in reviewers/admins (refreshes
+  // on navigation so a fresh sign-in shows it without a reload).
+  const auth = useAuth(location.pathname);
+  const drawerNav = NAV.filter((n) => !n.minRole || canReview(auth.role));
 
   return (
     <Box sx={{ minHeight: '100dvh', pb: 9 }}>
@@ -158,7 +165,7 @@ export function AppLayout() {
           </Toolbar>
           <Divider />
           <List>
-            {NAV.map((item) => {
+            {drawerNav.map((item) => {
               const selected =
                 item.path === '/'
                   ? location.pathname === '/'
