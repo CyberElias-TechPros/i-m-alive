@@ -86,6 +86,29 @@ export interface NatureLog {
   ts: number;
 }
 
+/** A personally pinned nature place (offline discovery — no map tiles/keys). */
+export interface Place {
+  id?: number;
+  name: string;
+  lat: number;
+  lng: number;
+  note?: string;
+  createdAt: number;
+}
+
+/** A content-pack item living in the local community library. */
+export interface LibraryItem {
+  id?: number;
+  type: 'learning' | 'nature' | 'correction';
+  title: string;
+  body: string;
+  source?: string;
+  url?: string;
+  license?: string;
+  packName?: string;
+  addedAt: number;
+}
+
 export interface Setting {
   key: string;
   value: unknown;
@@ -122,6 +145,8 @@ export interface WellMeDump {
   exercises: ExerciseRecord[];
   settings: Setting[];
   contributions: Contribution[];
+  places?: Place[];
+  library?: LibraryItem[];
 }
 
 export class WellMeDB extends Dexie {
@@ -138,6 +163,8 @@ export class WellMeDB extends Dexie {
   exercises!: Table<ExerciseRecord, string>;
   settings!: Table<Setting, string>;
   contributions!: Table<Contribution, number>;
+  places!: Table<Place, number>;
+  library!: Table<LibraryItem, number>;
 
   constructor() {
     super('wellme');
@@ -159,6 +186,10 @@ export class WellMeDB extends Dexie {
     });
     this.version(3).stores({
       contributions: '++id, type, status, createdAt',
+    });
+    this.version(4).stores({
+      places: '++id, createdAt',
+      library: '++id, title',
     });
   }
 }
@@ -196,6 +227,8 @@ export async function exportData(): Promise<WellMeDump> {
     exercises,
     settings,
     contributions,
+    places,
+    library,
   ] = await Promise.all([
     db.moods.toArray(),
     db.habits.toArray(),
@@ -210,9 +243,11 @@ export async function exportData(): Promise<WellMeDump> {
     db.exercises.toArray(),
     db.settings.toArray(),
     db.contributions.toArray(),
+    db.places.toArray(),
+    db.library.toArray(),
   ]);
   return {
-    version: 3,
+    version: 4,
     exportedAt: new Date().toISOString(),
     moods,
     habits,
@@ -227,6 +262,8 @@ export async function exportData(): Promise<WellMeDump> {
     exercises,
     settings,
     contributions,
+    places,
+    library,
   };
 }
 
@@ -247,6 +284,8 @@ export async function importData(dump: WellMeDump): Promise<void> {
       db.exercises,
       db.settings,
       db.contributions,
+      db.places,
+      db.library,
     ],
     async () => {
       await Promise.all([
@@ -263,6 +302,8 @@ export async function importData(dump: WellMeDump): Promise<void> {
         db.exercises.clear(),
         db.settings.clear(),
         db.contributions.clear(),
+        db.places.clear(),
+        db.library.clear(),
       ]);
       await db.moods.bulkPut(dump.moods ?? []);
       await db.habits.bulkPut(dump.habits ?? []);
@@ -277,6 +318,8 @@ export async function importData(dump: WellMeDump): Promise<void> {
       await db.exercises.bulkPut(dump.exercises ?? []);
       await db.settings.bulkPut(dump.settings ?? []);
       await db.contributions.bulkPut(dump.contributions ?? []);
+      await db.places.bulkPut(dump.places ?? []);
+      await db.library.bulkPut(dump.library ?? []);
     },
   );
 }
@@ -298,6 +341,8 @@ export async function clearAll(): Promise<void> {
       db.exercises,
       db.settings,
       db.contributions,
+      db.places,
+      db.library,
     ],
     async () => {
       await Promise.all([
@@ -314,6 +359,8 @@ export async function clearAll(): Promise<void> {
         db.exercises.clear(),
         db.settings.clear(),
         db.contributions.clear(),
+        db.places.clear(),
+        db.library.clear(),
       ]);
     },
   );
