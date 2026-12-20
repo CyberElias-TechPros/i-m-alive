@@ -11,7 +11,7 @@
 //   * NEVER fails the build — the app must ship with or without the backend;
 //   * the SQL in supabase/migrations/ is idempotent, so re-running is safe.
 
-import { readFileSync } from 'node:fs';
+import { readFileSync, readdirSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { dirname, join } from 'node:path';
 import pg from 'pg';
@@ -33,10 +33,10 @@ async function main() {
     return;
   }
 
-  const sql = readFileSync(
-    join(root, 'supabase', 'migrations', '0001_init.sql'),
-    'utf8',
-  );
+  const dir = join(root, 'supabase', 'migrations');
+  const files = readdirSync(dir)
+    .filter((f) => f.endsWith('.sql'))
+    .sort();
 
   // Strip sslmode from the URL: modern pg treats sslmode=require as
   // verify-full, which fails against the Supabase DB cert chain
@@ -53,8 +53,11 @@ async function main() {
 
   try {
     await client.connect();
-    await client.query(sql);
-    console.log(`${MARKER} applied supabase/migrations/0001_init.sql OK`);
+    for (const f of files) {
+      const sql = readFileSync(join(dir, f), 'utf8');
+      await client.query(sql);
+      console.log(`${MARKER} applied supabase/migrations/${f} OK`);
+    }
   } catch (err) {
     // Non-fatal by design: log a sanitized reason and keep building.
     console.warn(`${MARKER} failed (non-fatal): ${sanitize(err?.message ?? err)}`);
