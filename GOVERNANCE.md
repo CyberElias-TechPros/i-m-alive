@@ -164,25 +164,42 @@ Done (see ROADMAP.md for the full phase view):
   nutrition, sleep, movement, nature, garden, health education, learn, commons,
   programmes, progress, settings) — free, offline, **no account required**.
 - ✅ Nature-based content reorientation; no-key sources only; attributions current.
-- ✅ Optional local account profile + opt-in cross-device sync client
-  (email OTP, push/pull dump, RLS migration; activation pending backend project).
-- ✅ Contribution workspace (propose → export/import; reviewed before shipping).
-- ✅ i18n scaffold (EN/FR), PWA icons, local notifications, error boundary.
-
-Open (Phase 4+ backend work):
-- 🟡 Accounts, roles and permissions enforcement (schema drafted; reviewer UI
-  pending).
-- 🟡 Review queues, specialist verification, audit logs, content packs (the
-  `contributions.status` workflow exists in `supabase/migrations/0001_init.sql`;
-  reviewer UI pending).
-- ✅ Cross-device sync for the optional account — **live and opt-in**: email OTP
-  sign-in, backup/restore of the Settings-export dump, RLS schema applied
-  automatically on every deploy (`scripts/apply-migration.mjs`, build log
+- ✅ Optional local account profile + opt-in cross-device sync (email OTP,
+  push/pull dump).
+- ✅ Cross-device sync **live and opt-in**: RLS schema applied automatically on
+  every deploy (`scripts/apply-migration.mjs`, build log
   `[migrate] applied ... OK`) against the integration-provisioned Supabase
   project. The app remains 100% local unless the user signs in and taps
   Back up; credentials stay integration-managed (never stored in the repo).
-- 🟡 Community discussion & moderation.
-- 🟡 Formal accessibility & mobile usability audit (code-level pass done).
+- ✅ Contribution workspace (propose → local first → submit online → reviewed
+  before shipping; export/import JSON bundles).
+- ✅ Roles & permissions **enforced** (`profiles.role`: member / contributor /
+  reviewer / admin; RLS + server-side guards; the first account to sign in on a
+  fresh database becomes the admin; every role change is audited).
+- ✅ Review queue, approval/rejection with decision notes, audit log
+  (`/review`, reviewer/admin only — hidden from the nav otherwise).
+- ✅ Per-entry consent: share ONE contribution with a named email, revoke any
+  time (the "consent flow"); grantee reads it only after signing in.
+- ✅ Version history: every content edit auto-snapshots the previous version
+  (`contribution_revisions`), visible per submission.
+- ✅ Community discussion & moderation (comments on approved content; reviewers
+  can hide/unhide; everything auditable).
+- ✅ Content packs: versioned `im-alive-content-pack` export from approved
+  content + de-duplicating import into the local library.
+- ✅ i18n (EN/FR/DE/ES at full UI key parity), PWA icons, local notifications,
+  error boundary.
+- ✅ Offline nature places map (personal pins, schematic SVG — no tiles, no
+  API keys, works offline).
+
+Open:
+- 🟡 End-to-end verification by the owner: sign in → submit → review →
+  approve; set the Supabase auth `site_url` to
+  https://i-m-alive.vercel.app (OTP codes work without it).
+- 🟡 Formal accessibility & mobile usability audit (code-level pass done;
+  device testing pending).
 - 🟡 Name decision — see the name-collision survey above; both provisional names
   carry app-store risk. Professional search + owner selection required before
   public launch.
+- 🟡 Native Android/iOS store builds and partnership/funding outreach —
+  non-code work (needs store accounts, native toolchains and owner outreach);
+  the PWA is already installable on both platforms.
