@@ -15,6 +15,13 @@ accurate.
 
 ## Workflow
 
+> **How this maps to the app today:** the contribution workspace writes proposals
+> locally first; signed-in authors submit them to the online queue; reviewers
+> approve or reject at `/review` with a note — every decision lands in an
+> immutable audit log; published items keep auto-snapshotted version history;
+> moderators can hide discussion comments. Steps below marked *(policy)* are
+> human processes the reviewers apply within that tooling.
+
 1. **Submit** via the contribution workspace (or a tracked issue/PR for open content).
 2. **Automated checks** — required fields, duplicates, spam, source links, licensing,
    prohibited-claim scan.

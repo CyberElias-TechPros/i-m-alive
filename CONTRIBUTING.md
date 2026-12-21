@@ -5,10 +5,19 @@ contributions of all kinds — code, content, design, translation, testing, and 
 
 ## How to contribute
 
+**Content (no coding needed):** open the live app → The Commons → write your
+proposal → sign in (Settings → Account) → **Submit to the commons**. Reviewers
+approve or reject it in the review queue with an audited decision. You can also
+export/import contribution bundles as JSON files, and share versioned content
+packs with other people.
+
+**Code:**
+
 1. Fork the repo and create a branch from `main`.
 2. For code, follow the setup in [DEVELOPMENT.md](DEVELOPMENT.md):
    `npm install`, `npm run dev`, keep `npm run typecheck` and `npm test` green.
 3. Open a pull request with a clear description of the change and its motivation.
+   Reviewers merge PRs through the same approve/reject discipline as content.
 
 ## Licence
 
