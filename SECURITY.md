@@ -23,6 +23,11 @@ within 7 days.
 - **Private personal data** (journal entries, mood, habits, sleep, activity,
   preferences) is stored locally on the user's device by default and is never sent
   to a community backend without an explicit, deliberate action.
+- **Server-side enforcement.** The collaboration backend (Supabase/Postgres)
+  enforces separation with row-level security on every table plus role checks
+  (member/contributor/reviewer/admin); clients cannot read others' rows,
+  self-approve, or alter roles — the database refuses it regardless of client
+  code. Review decisions and role changes are written to an immutable audit log.
 - **Public project data** (articles, recipes, nature observations, translations,
   corrections) is reviewed before publication and clearly separated from personal
   data.

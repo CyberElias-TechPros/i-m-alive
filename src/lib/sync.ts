@@ -125,6 +125,18 @@ export async function pullDump(): Promise<PulledSnapshot | null> {
   return { dump, updatedAt: data.updated_at as string };
 }
 
+/** Deletes this account's remote backup (privacy control — PRIVACY.md). */
+export async function deleteDump(): Promise<void> {
+  const supabase = getClient();
+  const userId = await currentUserId();
+  if (!supabase || !userId) throw new Error('Sign in to delete your backup.');
+  const { error } = await supabase
+    .from('sync_snapshots')
+    .delete()
+    .eq('user_id', userId);
+  if (error) throw new Error(error.message);
+}
+
 /** Signed-in user's email, if a session exists. */
 export async function currentEmail(): Promise<string | null> {
   const supabase = getClient();

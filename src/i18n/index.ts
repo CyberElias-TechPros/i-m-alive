@@ -260,6 +260,16 @@ export function translate(lang: Lang, key: string): string {
   return DICTS[lang][key] ?? DICTS.en[key] ?? key;
 }
 
+/** All translation keys defined by the English reference dictionary. */
+export function translationKeys(): string[] {
+  return Object.keys(en);
+}
+
+/** True when the language's own dictionary defines the key (no en fallback). */
+export function hasTranslation(lang: Lang, key: string): boolean {
+  return Object.prototype.hasOwnProperty.call(DICTS[lang], key);
+}
+
 export async function getLang(): Promise<Lang> {
   const rec = await db.settings.get('lang');
   return isLang(rec?.value) ? rec.value : 'en';

@@ -28,6 +28,7 @@ import {
   currentUserId,
   pushDump,
   pullDump,
+  deleteDump,
 } from '../lib/sync';
 import { ensureProfile, fetchRole, type Role } from '../lib/collab';
 import { exportData, importData } from '../db/database';
@@ -165,6 +166,7 @@ function SyncPanel() {
   const [error, setError] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
   const [confirmRestore, setConfirmRestore] = useState(false);
+  const [confirmDelete, setConfirmDelete] = useState(false);
 
   async function boot() {
     const id = await currentUserId();
@@ -251,6 +253,19 @@ function SyncPanel() {
       );
     } catch (e) {
       setError(e instanceof Error ? e.message : 'Restore failed.');
+    } finally {
+      setBusy(false);
+    }
+  }
+
+  async function deleteBackup() {
+    setBusy(true);
+    setConfirmDelete(false);
+    try {
+      await deleteDump();
+      setNotice('Backup deleted from the server. Your local data is untouched.');
+    } catch (e) {
+      setError(e instanceof Error ? e.message : 'Could not delete the backup.');
     } finally {
       setBusy(false);
     }
@@ -353,6 +368,14 @@ function SyncPanel() {
             <Button variant="text" disabled={busy} onClick={logout}>
               Sign out
             </Button>
+            <Button
+              variant="text"
+              color="error"
+              disabled={busy}
+              onClick={() => setConfirmDelete(true)}
+            >
+              Delete backup
+            </Button>
           </Stack>
           <Typography variant="caption" color="text.secondary">
             Restore replaces the data on this device with the backup. Back up first
@@ -360,6 +383,22 @@ function SyncPanel() {
           </Typography>
         </Stack>
       )}
+
+      <Dialog open={confirmDelete} onClose={() => setConfirmDelete(false)}>
+        <DialogTitle>Delete your backup?</DialogTitle>
+        <DialogContent>
+          <DialogContentText>
+            This removes the copy stored on the server. Your data on this device
+            is not affected. You can create a new backup at any time.
+          </DialogContentText>
+        </DialogContent>
+        <DialogActions>
+          <Button onClick={() => setConfirmDelete(false)}>Cancel</Button>
+          <Button color="error" variant="contained" onClick={deleteBackup}>
+            Delete backup
+          </Button>
+        </DialogActions>
+      </Dialog>
 
       <Dialog open={confirmRestore} onClose={() => setConfirmRestore(false)}>
         <DialogTitle>Restore from backup?</DialogTitle>
